@@ -126,6 +126,8 @@ const appendix = [
   },
 ];
 
+const repoShot = { file: 'github_repo.png', w: 1400, h: 1750, caption: 'Gambar 13. Halaman repositori GitHub VoltStore_Proyek_Mobile.' };
+
 // ============================== DOCX =======================================
 const LINE = 360;
 function coverLine(text, opts = {}) {
@@ -210,6 +212,17 @@ for (const g of appendix) {
     docxChildren.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 160, after: 20 }, children: [new ImageRun({ type: 'jpg', data, transformation: { width: W, height: H } })] }));
     docxChildren.push(caption(it.caption));
   }
+}
+
+// Repository screenshot (docx)
+docxChildren.push(dH2('Repositori GitHub'));
+docxChildren.push(dP('Tautan repositori: ' + REPO));
+{
+  const W = 430;
+  const H = Math.round((W * repoShot.h) / repoShot.w);
+  const data = fs.readFileSync(path.join(SS, repoShot.file));
+  docxChildren.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 160, after: 20 }, children: [new ImageRun({ type: 'png', data, transformation: { width: W, height: H } })] }));
+  docxChildren.push(caption(repoShot.caption));
 }
 
 const doc = new Document({
@@ -322,6 +335,29 @@ async function main() {
         pdf.font('Times-Italic').fontSize(10).fillColor('#000000').text(it.caption, { align: 'center', width: CONTENT_W });
         pdf.moveDown(0.35);
       }
+    }
+    // Repository screenshot (pdf)
+    {
+      if (pdf.y + 60 > pageBottom()) {
+        pdf.addPage();
+        pdf.y = pdf.page.margins.top;
+      }
+      pdf.font('Times-Bold').fontSize(12).text('Repositori GitHub');
+      pdf.moveDown(0.15);
+      pdf.font('Times-Roman').fontSize(11).text('Tautan: ' + REPO);
+      pdf.moveDown(0.2);
+      const W = 300;
+      const H = Math.round((W * repoShot.h) / repoShot.w);
+      if (pdf.y + H + 40 > pageBottom()) {
+        pdf.addPage();
+        pdf.y = pdf.page.margins.top;
+      }
+      const x = LEFT + (CONTENT_W - W) / 2;
+      const startY = pdf.y;
+      pdf.image(path.join(SS, repoShot.file), x, startY, { width: W });
+      pdf.y = startY + H + 6;
+      pdf.font('Times-Italic').fontSize(10).fillColor('#000000').text(repoShot.caption, { align: 'center', width: CONTENT_W });
+      pdf.moveDown(0.35);
     }
     pdf.end();
   });
