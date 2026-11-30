@@ -7,6 +7,8 @@ Control** untuk **Owner**, **Kasir**, dan **Petugas Gudang**.
 
 Dibuat untuk Tugas Besar mata kuliah **Pemrograman Mobile**.
 
+**Repositori:** https://github.com/arielmuhammad8gmailcomumm/VoltStore_Proyek_Mobile
+
 ## Teknologi
 
 | Lapisan | Teknologi |
