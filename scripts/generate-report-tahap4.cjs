@@ -484,7 +484,8 @@ async function main() {
     // Body
     pdf.addPage();
     const pageBottom = () => pdf.page.height - 71 - 10;
-    const newPage = () => { pdf.addPage(); pdf.y = pdf.page.margins.top; };
+    const resetX = () => { pdf.x = LEFT; };
+    const newPage = () => { pdf.addPage(); pdf.x = LEFT; pdf.y = pdf.page.margins.top; };
 
     const drawTable = (head, rows, weights) => {
       const total = weights.reduce((a, c) => a + c, 0);
@@ -519,28 +520,39 @@ async function main() {
       if (pdf.y + 40 > pageBottom()) newPage();
       drawRow(head, true, '#E7E6E6');
       for (const r of rows) drawRow(r, false, null);
+      resetX();
       pdf.moveDown(0.25);
     };
 
     for (const blk of blocks) {
+      resetX();
       if (blk.t === 'h1') {
         if (pdf.y + 60 > pageBottom()) newPage();
         pdf.moveDown(0.6);
-        pdf.fillColor('#000000').font('Times-Bold').fontSize(14).text(blk.s, { align: 'center' });
+        resetX();
+        pdf.fillColor('#000000').font('Times-Bold').fontSize(14).text(blk.s, LEFT, pdf.y, { width: CONTENT_W, align: 'center' });
+        resetX();
         pdf.moveDown(0.35);
       } else if (blk.t === 'h2') {
         if (pdf.y + 50 > pageBottom()) newPage();
+        resetX();
         pdf.moveDown(0.35);
-        pdf.fillColor('#000000').font('Times-Bold').fontSize(12).text(blk.s);
+        resetX();
+        pdf.fillColor('#000000').font('Times-Bold').fontSize(12).text(blk.s, LEFT, pdf.y, { width: CONTENT_W });
+        resetX();
         pdf.moveDown(0.2);
       } else if (blk.t === 'p') {
-        pdf.fillColor('#000000').font('Times-Roman').fontSize(12).text(blk.s, { align: 'justify', indent: 35, lineGap: 4 });
+        pdf.fillColor('#000000').font('Times-Roman').fontSize(12).text(blk.s, LEFT, pdf.y, { width: CONTENT_W, align: 'justify', indent: 35, lineGap: 4 });
+        resetX();
         pdf.moveDown(0.25);
       } else if (blk.t === 'b') {
-        pdf.fillColor('#000000').font('Times-Roman').fontSize(12).text('•  ' + blk.s, { indent: 20, lineGap: 4, align: 'justify' });
+        pdf.fillColor('#000000').font('Times-Roman').fontSize(12).text('•  ' + blk.s, LEFT, pdf.y, { width: CONTENT_W, indent: 20, lineGap: 4, align: 'justify' });
+        resetX();
         pdf.moveDown(0.12);
       } else if (blk.t === 'cap') {
-        pdf.font('Times-Italic').fontSize(10).fillColor('#000000').text(blk.s, { align: 'center' });
+        resetX();
+        pdf.font('Times-Italic').fontSize(10).fillColor('#000000').text(blk.s, LEFT, pdf.y, { width: CONTENT_W, align: 'center' });
+        resetX();
         pdf.moveDown(0.35);
       } else if (blk.t === 'table') {
         drawTable(blk.head, blk.rows, blk.weights);
