@@ -1,6 +1,6 @@
 import React from 'react';
 import { Modal as RNModal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { colors, radius, spacing } from '@/constants/theme';
 import { Text } from './Text';
 

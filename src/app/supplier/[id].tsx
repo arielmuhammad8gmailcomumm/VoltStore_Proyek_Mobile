@@ -1,7 +1,7 @@
 import { Alert, Linking, StyleSheet, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Button, Card, Divider, ErrorState, Header, LoadingState, Screen, Text } from '@/components/ui';
 import { colors, spacing } from '@/constants/theme';
 import { phoneHref, smsHref } from '@/lib/utils';

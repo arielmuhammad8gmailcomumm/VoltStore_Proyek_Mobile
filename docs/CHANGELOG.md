@@ -1,5 +1,52 @@
 # Changelog
 
+## [1.2.0] — Tahap 5: Final Product, Optimasi, dan Refleksi
+
+### Dioptimalkan
+- **Formatter Intl di-cache** di `src/lib/utils.ts` (`formatCurrency`, `formatNumber`,
+  `formatDate`, `formatDateTime`, `formatTime`): benchmark satu proses menunjukkan
+  **9,46–26,57× lebih cepat** dengan keluaran identik (`docs/evidence/optimization-benchmark.json`).
+- **`React.memo` pada `ProductCard`** (`src/features/products/common.tsx`).
+- **Kolom eksplisit** menggantikan seluruh **8** query `select('*')` di `authService`,
+  `employeeService`, `notificationService`, `productService`, `salesService`, `supplierService`,
+  `auditService` (audit statis: `select('*')` 8 → 0).
+- **Impor ikon langsung** `@expo/vector-icons/Ionicons` di 29 berkas layar/komponen: 18 berkas
+  font ikon tidak terpakai hilang dari bundle.
+- **Bundle Android:** total 8,64 MB (47 berkas) → **4,80 MB (29 berkas) = −44,5 %**; bytecode HBC
+  4,73 → **4,40 MB** (−6,9 %); aset 46 berkas 4.003,5 KB → **28 berkas 404,6 KB** (−89,9 %).
+- Pengujian diperbarui untuk mengunci pemakaian kolom eksplisit; coverage statements naik
+  menjadi **93,2 %** (lines 93,15 %).
+
+### Ditambahkan
+- **Web statis final** `dist-web/` (hasil `npx expo export --platform web`): 101 berkas, 3,82 MB,
+  37 berkas HTML untuk seluruh rute.
+- **Dokumen Tahap 5**: `docs/REFLECTION.md`, `docs/RELEASE_NOTES.md`,
+  `docs/DEMO_VIDEO_SCRIPT.md` (skrip, storyboard, judul/deskripsi/tag YouTube), `docs/POSTER.md`,
+  `docs/poster.html`, `docs/Poster_Tahap5_VoltStore.png` (2480×3508), laporan
+  `docs/Laporan_Tahap5_VoltStore.docx`/`.pdf` (+ salinan `D:\`).
+- **Skrip**: `scripts/benchmark-optimization-tahap5.cjs` (benchmark lama vs baru dalam satu
+  proses), `scripts/generate-report-tahap5.cjs` (generator laporan Tahap 5).
+- **Bukti**: `docs/evidence/optimization-benchmark.json`, baseline Tahap 4
+  (`*-tahap4.json`), `jest-results.json`, `profiling-bundle.json`, `profiling-benchmark.json`,
+  `accessibility-audit.json`, `security-audit.json`.
+- **Rilis**: tag `v1.2.0`, catatan rilis `docs/RELEASE_NOTES.md`.
+
+### Diverifikasi
+- `npx tsc --noEmit` 0 error; `npx eslint .` 0 error/0 warning; `expo-doctor` **20/20**.
+- Jest **30 suite / 210 test lulus**; coverage **93,2 %** statements (549/589), 79,95 % branches,
+  90,71 % functions, **93,15 %** lines (490/526).
+- Audit keamanan statis **100/100 (10/10 kontrol)**; audit aksesibilitas **27/27 kontras, 23/23
+  Pressable ber-role, 0 pelanggaran**.
+- Export Android sukses (HBC 4,40 MB, 28 aset); export web statis sukses (101 berkas, 3,82 MB).
+
+### Belum / Catatan
+- APK native bertanda tangan belum dibangun (butuh JDK/keystore/akun EAS); langkah ada di
+  `docs/RELEASE_NOTES.md`.
+- Demo video belum direkam/diunggah ke YouTube (butuh perangkat & akun YouTube tim); skrip dan
+  metadata siap pakai di `docs/DEMO_VIDEO_SCRIPT.md`.
+- Pengukuran perangkat fisik, uji TalkBack/font scale, eksekusi SQL RLS live, remote push, dan
+  antrean offline multi-perangkat masih berstatus keterbatasan (lihat `docs/REFLECTION.md`).
+
 ## [1.1.0] — Tahap 4: Testing dan Profiling
 
 ### Ditambahkan

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Accelerometer, Gyroscope } from 'expo-sensors';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Badge, Button, Card, Header, Screen, Text } from '@/components/ui';
 import { colors, radius, spacing } from '@/constants/theme';
 import { useAppState } from '@/hooks/use-app-state';

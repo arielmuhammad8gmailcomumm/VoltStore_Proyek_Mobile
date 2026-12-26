@@ -6,7 +6,7 @@ export const notificationService = {
   async listNotifications(): Promise<AppNotification[]> {
     const { data, error } = await supabase
       .from('notifications')
-      .select('*')
+      .select('id, user_id, type, title, body, data, is_read, created_at')
       .order('created_at', { ascending: false })
       .limit(100);
     checkError(error);

@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router/js-tabs';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { tabScreenOptions } from '@/components/navigation/tabOptions';
 
 export default function OwnerLayout() {

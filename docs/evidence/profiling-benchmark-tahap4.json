@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-12-26T14:04:58.592Z",
+  "environment": {
+    "description": "Node.js di mesin pengembangan (bukan perangkat Android fisik)",
+    "node": "v26.13.1",
+    "platform": "win32 10.0.26300 (x64)",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13905H",
+    "cpu_count": 20,
+    "total_memory_mb": 32491,
+    "quick_mode": false
+  },
+  "results": [
+    {
+      "name": "formatCurrency (Rp, id-ID)",
+      "iterations": 19995,
+      "total_ms": 222.028,
+      "ops_per_sec": 90056,
+      "mean_us": 11.0975,
+      "median_us": 11.0506,
+      "p95_us": 11.7235,
+      "p99_us": 11.9113
+    },
+    {
+      "name": "formatNumber (id-ID)",
+      "iterations": 19995,
+      "total_ms": 383.34,
+      "ops_per_sec": 52160,
+      "mean_us": 19.1658,
+      "median_us": 19.063,
+      "p95_us": 20.5751,
+      "p99_us": 21.058
+    },
+    {
+      "name": "formatDate (id-ID)",
+      "iterations": 19995,
+      "total_ms": 1106.519,
+      "ops_per_sec": 18070,
+      "mean_us": 55.3387,
+      "median_us": 49.3976,
+      "p95_us": 72.0279,
+      "p99_us": 76.6241
+    },
+    {
+      "name": "formatDateTime (id-ID)",
+      "iterations": 19995,
+      "total_ms": 1969.612,
+      "ops_per_sec": 10152,
+      "mean_us": 98.5028,
+      "median_us": 97.5485,
+      "p95_us": 115.9408,
+      "p99_us": 117.686
+    },
+    {
+      "name": "initials",
+      "iterations": 19995,
+      "total_ms": 22.148,
+      "ops_per_sec": 902770,
+      "mean_us": 1.1073,
+      "median_us": 0.4109,
+      "p95_us": 3.5817,
+      "p99_us": 9.4406
+    },
+    {
+      "name": "errorMessage (Error)",
+      "iterations": 19995,
+      "total_ms": 24.685,
+      "ops_per_sec": 810003,
+      "mean_us": 1.2339,
+      "median_us": 1.1893,
+      "p95_us": 1.5182,
+      "p99_us": 1.8798
+    },
+    {
+      "name": "hexToRgb",
+      "iterations": 19995,
+      "total_ms": 4.001,
+      "ops_per_sec": 4997251,
+      "mean_us": 0.1999,
+      "median_us": 0.1836,
+      "p95_us": 0.2452,
+      "p99_us": 0.2632
+    },
+    {
+      "name": "contrastRatio (WCAG)",
+      "iterations": 19995,
+      "total_ms": 10.353,
+      "ops_per_sec": 1931399,
+      "mean_us": 0.5174,
+      "median_us": 0.5241,
+      "p95_us": 0.5771,
+      "p99_us": 0.5841
+    },
+    {
+      "name": "meetsWCAG",
+      "iterations": 19995,
+      "total_ms": 9.681,
+      "ops_per_sec": 2065450,
+      "mean_us": 0.484,
+      "median_us": 0.4882,
+      "p95_us": 0.5145,
+      "p99_us": 0.5252
+    },
+    {
+      "name": "subtotal keranjang 30 item (reduce)",
+      "iterations": 19995,
+      "total_ms": 4.268,
+      "ops_per_sec": 4685413,
+      "mean_us": 0.2132,
+      "median_us": 0.2165,
+      "p95_us": 0.2404,
+      "p99_us": 0.2635
+    },
+    {
+      "name": "filter produk 100 item (kata kunci + stok kritis)",
+      "iterations": 19995,
+      "total_ms": 115.301,
+      "ops_per_sec": 173416,
+      "mean_us": 5.7652,
+      "median_us": 5.7469,
+      "p95_us": 5.9305,
+      "p99_us": 5.9554
+    },
+    {
+      "name": "agregasi laporan 500 penjualan per tanggal lokal",
+      "iterations": 19995,
+      "total_ms": 2836.137,
+      "ops_per_sec": 7050,
+      "mean_us": 141.8403,
+      "median_us": 138.4228,
+      "p95_us": 155.0785,
+      "p99_us": 157.7104
+    }
+  ]
+}

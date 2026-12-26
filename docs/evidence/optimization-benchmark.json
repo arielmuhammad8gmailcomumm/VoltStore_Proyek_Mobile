@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-12-26T15:31:46.656Z",
+  "description": "Perbandingan dalam satu proses: formatter Intl lama (dibuat ulang tiap panggilan) vs formatter Intl di-cache (Tahap 5)",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "win32 10.0.26300 (x64)",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13905H",
+    "cpu_count": 20,
+    "total_memory_mb": 32491
+  },
+  "design": {
+    "rounds": 9,
+    "per_block": 4000,
+    "warmup": 2000,
+    "interleaved": true
+  },
+  "results": [
+    {
+      "name": "formatCurrency (Rp, id-ID)",
+      "identical_output": true,
+      "iterations_per_impl": 36000,
+      "old": {
+        "mean_us": 16.8577,
+        "median_us": 16.8803,
+        "p95_us": 18.9102,
+        "p99_us": 19.2185,
+        "ops_per_sec": 59320
+      },
+      "new": {
+        "mean_us": 0.924,
+        "median_us": 0.9236,
+        "p95_us": 1.1029,
+        "p99_us": 1.1157,
+        "ops_per_sec": 1082251
+      },
+      "speedup_mean": 18.24,
+      "speedup_median": 18.28
+    },
+    {
+      "name": "formatNumber (id-ID)",
+      "identical_output": true,
+      "iterations_per_impl": 36000,
+      "old": {
+        "mean_us": 27.5612,
+        "median_us": 27.5803,
+        "p95_us": 29.1326,
+        "p99_us": 29.2015,
+        "ops_per_sec": 36283
+      },
+      "new": {
+        "mean_us": 1.0374,
+        "median_us": 0.9755,
+        "p95_us": 1.4053,
+        "p99_us": 1.474,
+        "ops_per_sec": 963948
+      },
+      "speedup_mean": 26.57,
+      "speedup_median": 28.27
+    },
+    {
+      "name": "formatDate (id-ID)",
+      "identical_output": true,
+      "iterations_per_impl": 36000,
+      "old": {
+        "mean_us": 86.7859,
+        "median_us": 85.4168,
+        "p95_us": 102.1149,
+        "p99_us": 102.8213,
+        "ops_per_sec": 11523
+      },
+      "new": {
+        "mean_us": 9.1718,
+        "median_us": 10.7503,
+        "p95_us": 19.3572,
+        "p99_us": 21.6569,
+        "ops_per_sec": 109030
+      },
+      "speedup_mean": 9.46,
+      "speedup_median": 7.95
+    },
+    {
+      "name": "formatDateTime (id-ID)",
+      "identical_output": true,
+      "iterations_per_impl": 36000,
+      "old": {
+        "mean_us": 212.0538,
+        "median_us": 189.8225,
+        "p95_us": 321.785,
+        "p99_us": 384.0518,
+        "ops_per_sec": 4716
+      },
+      "new": {
+        "mean_us": 17.2282,
+        "median_us": 16.3366,
+        "p95_us": 31.409,
+        "p99_us": 33.441,
+        "ops_per_sec": 58044
+      },
+      "speedup_mean": 12.31,
+      "speedup_median": 11.62
+    },
+    {
+      "name": "formatTime (id-ID)",
+      "identical_output": true,
+      "iterations_per_impl": 36000,
+      "old": {
+        "mean_us": 206.3128,
+        "median_us": 215.0761,
+        "p95_us": 221.3628,
+        "p99_us": 224.0889,
+        "ops_per_sec": 4847
+      },
+      "new": {
+        "mean_us": 12.4082,
+        "median_us": 4.992,
+        "p95_us": 23.597,
+        "p99_us": 23.919,
+        "ops_per_sec": 80592
+      },
+      "speedup_mean": 16.63,
+      "speedup_median": 43.08
+    }
+  ]
+}

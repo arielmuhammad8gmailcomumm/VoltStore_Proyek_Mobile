@@ -136,7 +136,9 @@ describe('notificationService, auditService, employeeService, supplierService', 
     const q = query({ data: [{ id: 'a1' }], error: null });
     fromMock.mockReturnValueOnce(q);
     await expect(auditService.listAuditLogs(20)).resolves.toEqual([{ id: 'a1' }]);
-    expect(q.select).toHaveBeenCalledWith('*, user:profiles(id, full_name)');
+    const selectArg = q.select.mock.calls[0][0] as string;
+    expect(selectArg).not.toContain('*');
+    expect(selectArg).toContain('user:profiles(id, full_name)');
     expect(q.limit).toHaveBeenCalledWith(20);
   });
 

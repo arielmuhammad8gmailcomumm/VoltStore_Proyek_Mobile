@@ -1,0 +1,188 @@
+{
+  "bundle": {
+    "available": true,
+    "generated_at": "2026-12-26T14:08:06.184Z",
+    "total_files": 47,
+    "total_bytes": 9060366,
+    "total_mb": 8.64,
+    "hbc_files": 1,
+    "hbc_bytes": 4957747,
+    "hbc_mb": 4.73,
+    "js_files": 0,
+    "js_bytes": 0,
+    "js_map_bytes": 0,
+    "asset_files": 46,
+    "asset_bytes": 4102619,
+    "by_extension": {
+      ".hbc": {
+        "files": 1,
+        "bytes": 4957747,
+        "kb": 4841.5
+      },
+      "(tanpa ekstensi)": {
+        "files": 45,
+        "bytes": 4099590,
+        "kb": 4003.5
+      },
+      ".json": {
+        "files": 1,
+        "bytes": 3029,
+        "kb": 3
+      }
+    },
+    "largest_files": [
+      {
+        "file": "_expo/static/js/android/entry-d7dcee9522c085ed3162678996ae2744.hbc",
+        "bytes": 4957747,
+        "kb": 4841.5
+      },
+      {
+        "file": "assets/6e435534bd35da5fef04168860a9b8fa",
+        "bytes": 1307660,
+        "kb": 1277
+      },
+      {
+        "file": "assets/adec7d6f310bc577f05e8fe06a5daccf",
+        "bytes": 423676,
+        "kb": 413.7
+      },
+      {
+        "file": "assets/b4eb097d35f44ed943676fd56f6bdc51",
+        "bytes": 389724,
+        "kb": 380.6
+      },
+      {
+        "file": "assets/4e85bc9ebe07e0340c9c4fc2f6c38908",
+        "bytes": 356840,
+        "kb": 348.5
+      },
+      {
+        "file": "assets/b49ae8ab2dbccb02c4d11caaacf09eab",
+        "bytes": 313528,
+        "kb": 306.2
+      },
+      {
+        "file": "assets/56c8d80832e37783f12c05db7c8849e2",
+        "bytes": 209376,
+        "kb": 204.5
+      },
+      {
+        "file": "assets/605ed7926cf39a2ad5ec2d1f9d391d3d",
+        "bytes": 202744,
+        "kb": 198
+      },
+      {
+        "file": "assets/b06871f281fee6b241d60582ae9369b9",
+        "bytes": 165548,
+        "kb": 161.7
+      },
+      {
+        "file": "assets/3b89dd103490708d19a95adcae52210e",
+        "bytes": 134040,
+        "kb": 130.9
+      },
+      {
+        "file": "assets/3f78af31cca60105799838a1a7a59fbd",
+        "bytes": 130484,
+        "kb": 127.4
+      },
+      {
+        "file": "assets/871378c6eab492a3e689a9385dc45a12",
+        "bytes": 69436,
+        "kb": 67.8
+      },
+      {
+        "file": "assets/370dd5af19f8364907b6e2c41f45dbbf",
+        "bytes": 67976,
+        "kb": 66.4
+      },
+      {
+        "file": "assets/31b5ffea3daddc69dd01a1f3d6cf63c5",
+        "bytes": 66200,
+        "kb": 64.6
+      },
+      {
+        "file": "assets/e20945d7c929279ef7a6f1db184a4470",
+        "bytes": 56976,
+        "kb": 55.6
+      }
+    ]
+  },
+  "source_audit": {
+    "source_files_scanned": 94,
+    "counts": {
+      "flatlist": 2,
+      "scrollview": 2,
+      "memo": 0,
+      "useMemo": 7,
+      "useCallback": 6,
+      "useRef": 3,
+      "useEffect": 13,
+      "setInterval": 0,
+      "setTimeout": 3,
+      "clearInterval": 0,
+      "clearTimeout": 1,
+      "addEventListener": 1,
+      "removeListenerOrUnsubscribe": 4,
+      "consoleLog": 0,
+      "selectStar": 8,
+      "expoImage": 0,
+      "rnImage": 0
+    },
+    "details": {
+      "flatlist": [],
+      "scrollview": [],
+      "memo": [],
+      "useMemo": [],
+      "useCallback": [],
+      "useRef": [],
+      "useEffect": [],
+      "setInterval": [],
+      "setTimeout": [],
+      "clearInterval": [],
+      "clearTimeout": [],
+      "addEventListener": [],
+      "removeListenerOrUnsubscribe": [],
+      "consoleLog": [],
+      "selectStar": [
+        "src/services/authService.ts:36",
+        "src/services/employeeService.ts:7",
+        "src/services/notificationService.ts:9",
+        "src/services/productService.ts:90",
+        "src/services/salesService.ts:36",
+        "src/services/salesService.ts:44",
+        "src/services/supplierService.ts:15",
+        "src/services/supplierService.ts:21"
+      ],
+      "expoImage": [],
+      "rnImage": []
+    },
+    "hooks_cleanup": [
+      {
+        "file": "src/hooks/use-app-state.ts",
+        "timers": 0,
+        "cleanups": 1
+      },
+      {
+        "file": "src/hooks/use-debounced.ts",
+        "timers": 1,
+        "cleanups": 2
+      },
+      {
+        "file": "src/hooks/use-network.ts",
+        "timers": 0,
+        "cleanups": 0
+      },
+      {
+        "file": "src/hooks/use-notifications.ts",
+        "timers": 0,
+        "cleanups": 2
+      },
+      {
+        "file": "src/hooks/use-theme.ts",
+        "timers": 0,
+        "cleanups": 0
+      }
+    ]
+  }
+}

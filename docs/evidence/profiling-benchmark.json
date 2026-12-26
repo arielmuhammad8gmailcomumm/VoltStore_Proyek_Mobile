@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T14:04:58.592Z",
+  "generated_at": "2026-12-26T15:28:47.055Z",
   "environment": {
     "description": "Node.js di mesin pengembangan (bukan perangkat Android fisik)",
     "node": "v26.13.1",
@@ -13,122 +13,122 @@
     {
       "name": "formatCurrency (Rp, id-ID)",
       "iterations": 19995,
-      "total_ms": 222.028,
-      "ops_per_sec": 90056,
-      "mean_us": 11.0975,
-      "median_us": 11.0506,
-      "p95_us": 11.7235,
-      "p99_us": 11.9113
+      "total_ms": 18.168,
+      "ops_per_sec": 1100537,
+      "mean_us": 0.9043,
+      "median_us": 0.8197,
+      "p95_us": 1.4041,
+      "p99_us": 1.4133
     },
     {
       "name": "formatNumber (id-ID)",
       "iterations": 19995,
-      "total_ms": 383.34,
-      "ops_per_sec": 52160,
-      "mean_us": 19.1658,
-      "median_us": 19.063,
-      "p95_us": 20.5751,
-      "p99_us": 21.058
+      "total_ms": 15.162,
+      "ops_per_sec": 1318723,
+      "mean_us": 0.7547,
+      "median_us": 0.7227,
+      "p95_us": 0.9251,
+      "p99_us": 0.9661
     },
     {
       "name": "formatDate (id-ID)",
       "iterations": 19995,
-      "total_ms": 1106.519,
-      "ops_per_sec": 18070,
-      "mean_us": 55.3387,
-      "median_us": 49.3976,
-      "p95_us": 72.0279,
-      "p99_us": 76.6241
+      "total_ms": 43.576,
+      "ops_per_sec": 458850,
+      "mean_us": 2.1783,
+      "median_us": 2.1257,
+      "p95_us": 2.9103,
+      "p99_us": 3.0231
     },
     {
       "name": "formatDateTime (id-ID)",
       "iterations": 19995,
-      "total_ms": 1969.612,
-      "ops_per_sec": 10152,
-      "mean_us": 98.5028,
-      "median_us": 97.5485,
-      "p95_us": 115.9408,
-      "p99_us": 117.686
+      "total_ms": 150.945,
+      "ops_per_sec": 132465,
+      "mean_us": 7.5426,
+      "median_us": 7.7652,
+      "p95_us": 9.4881,
+      "p99_us": 9.5827
     },
     {
       "name": "initials",
       "iterations": 19995,
-      "total_ms": 22.148,
-      "ops_per_sec": 902770,
-      "mean_us": 1.1073,
-      "median_us": 0.4109,
-      "p95_us": 3.5817,
-      "p99_us": 9.4406
+      "total_ms": 38.745,
+      "ops_per_sec": 516067,
+      "mean_us": 1.9352,
+      "median_us": 1.744,
+      "p95_us": 3.0656,
+      "p99_us": 3.6523
     },
     {
       "name": "errorMessage (Error)",
       "iterations": 19995,
-      "total_ms": 24.685,
-      "ops_per_sec": 810003,
-      "mean_us": 1.2339,
-      "median_us": 1.1893,
-      "p95_us": 1.5182,
-      "p99_us": 1.8798
+      "total_ms": 107.734,
+      "ops_per_sec": 185597,
+      "mean_us": 5.383,
+      "median_us": 5.0846,
+      "p95_us": 6.9618,
+      "p99_us": 7.9275
     },
     {
       "name": "hexToRgb",
       "iterations": 19995,
-      "total_ms": 4.001,
-      "ops_per_sec": 4997251,
-      "mean_us": 0.1999,
-      "median_us": 0.1836,
-      "p95_us": 0.2452,
-      "p99_us": 0.2632
+      "total_ms": 18.052,
+      "ops_per_sec": 1107664,
+      "mean_us": 0.9009,
+      "median_us": 0.9232,
+      "p95_us": 1.1787,
+      "p99_us": 1.2071
     },
     {
       "name": "contrastRatio (WCAG)",
       "iterations": 19995,
-      "total_ms": 10.353,
-      "ops_per_sec": 1931399,
-      "mean_us": 0.5174,
-      "median_us": 0.5241,
-      "p95_us": 0.5771,
-      "p99_us": 0.5841
+      "total_ms": 36.079,
+      "ops_per_sec": 554199,
+      "mean_us": 1.8021,
+      "median_us": 1.647,
+      "p95_us": 2.692,
+      "p99_us": 2.8212
     },
     {
       "name": "meetsWCAG",
       "iterations": 19995,
-      "total_ms": 9.681,
-      "ops_per_sec": 2065450,
-      "mean_us": 0.484,
-      "median_us": 0.4882,
-      "p95_us": 0.5145,
-      "p99_us": 0.5252
+      "total_ms": 44.65,
+      "ops_per_sec": 447812,
+      "mean_us": 2.2298,
+      "median_us": 2.2047,
+      "p95_us": 2.5394,
+      "p99_us": 2.7141
     },
     {
       "name": "subtotal keranjang 30 item (reduce)",
       "iterations": 19995,
-      "total_ms": 4.268,
-      "ops_per_sec": 4685413,
-      "mean_us": 0.2132,
-      "median_us": 0.2165,
-      "p95_us": 0.2404,
-      "p99_us": 0.2635
+      "total_ms": 17.043,
+      "ops_per_sec": 1173188,
+      "mean_us": 0.8492,
+      "median_us": 0.9199,
+      "p95_us": 1.0393,
+      "p99_us": 1.0517
     },
     {
       "name": "filter produk 100 item (kata kunci + stok kritis)",
       "iterations": 19995,
-      "total_ms": 115.301,
-      "ops_per_sec": 173416,
-      "mean_us": 5.7652,
-      "median_us": 5.7469,
-      "p95_us": 5.9305,
-      "p99_us": 5.9554
+      "total_ms": 382.265,
+      "ops_per_sec": 52307,
+      "mean_us": 19.1125,
+      "median_us": 19.2062,
+      "p95_us": 21.7685,
+      "p99_us": 22.0578
     },
     {
       "name": "agregasi laporan 500 penjualan per tanggal lokal",
       "iterations": 19995,
-      "total_ms": 2836.137,
-      "ops_per_sec": 7050,
-      "mean_us": 141.8403,
-      "median_us": 138.4228,
-      "p95_us": 155.0785,
-      "p99_us": 157.7104
+      "total_ms": 7888.191,
+      "ops_per_sec": 2535,
+      "mean_us": 394.5042,
+      "median_us": 410.0941,
+      "p95_us": 442.2021,
+      "p99_us": 454.0327
     }
   ]
 }

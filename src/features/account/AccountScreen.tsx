@@ -1,6 +1,6 @@
 import { Alert, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Avatar, Card, Divider, ListItem, Screen, Text , Header } from '@/components/ui';
 import { colors, spacing } from '@/constants/theme';
 import { ROLE_LABELS } from '@/constants/roles';

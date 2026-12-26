@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Badge, Card, ListItem, Text, type BadgeTone } from '@/components/ui';
 import { colors, spacing } from '@/constants/theme';
 import { formatCurrency } from '@/lib/utils';
@@ -29,7 +29,7 @@ export interface ProductCardProps {
   trailing?: React.ReactNode;
 }
 
-export function ProductCard({ product, onPress, showCost = false, trailing }: ProductCardProps) {
+function ProductCardBase({ product, onPress, showCost = false, trailing }: ProductCardProps) {
   return (
     <Card onPress={onPress} style={styles.card}>
       <ListItem
@@ -58,6 +58,13 @@ export function ProductCard({ product, onPress, showCost = false, trailing }: Pr
     </Card>
   );
 }
+
+/**
+ * Optimasi Tahap 5: kartu produk di-memo agar daftar panjang (FlatList) tidak
+ * merender ulang seluruh item saat state layar berubah. Props `onPress` perlu
+ * stabil (useCallback) di pemanggil agar memo efektif.
+ */
+export const ProductCard = React.memo(ProductCardBase);
 
 const styles = StyleSheet.create({
   card: { marginBottom: spacing.md, paddingVertical: spacing.sm },

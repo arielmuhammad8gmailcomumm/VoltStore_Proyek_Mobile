@@ -182,3 +182,54 @@ dipanggil dan tidak ada pembaruan state (`use-debounced.test.ts`).
 | 3 | 8 query memakai `.select('*')` | Pilih kolom eksplisit | Kecil (bandwidth/memori) |
 | 4 | Bytecode 4,73 MB; aset 4 MB | Pertimbangkan `expo-optimize` untuk gambar/ikon yang tidak terpakai | Kecil–sedang (ukuran unduhan) |
 | 5 | `npm audit` melaporkan `cross-spawn` critical transitif (tooling) | Perbarui tooling Expo saat patch tersedia | Tidak berdampak ke runtime |
+
+## 7. Pembaruan Tahap 5 — Hasil Optimasi
+
+Rekomendasi #1–#4 di atas telah dieksekusi pada Tahap 5 dan diukur ulang. Baseline Tahap 4
+disimpan di `docs/evidence/profiling-bundle-tahap4.json` dan
+`docs/evidence/profiling-benchmark-tahap4.json`; hasil Tahap 5 ada di
+`docs/evidence/profiling-bundle.json`, `docs/evidence/optimization-benchmark.json`, dan
+`docs/evidence/profiling-benchmark.json`.
+
+### 7.1 Bundle Android (`npx expo export --platform android` + `profile-bundle.cjs`)
+
+| Komponen | Tahap 4 | Tahap 5 | Perubahan |
+| --- | --- | --- | --- |
+| Total `dist/` | 47 berkas, 8,64 MB (9.060.366 byte) | 29 berkas, 4,80 MB (5.029.579 byte) | **−4.030.787 byte (−44,5 %)** |
+| Bytecode Hermes (`.hbc`) | 4,73 MB (4.957.747 byte) | 4,40 MB (4.615.228 byte) | −342.519 byte (−6,9 %) |
+| Aset (font/gambar/ikon) | 46 berkas, 4.003,5 KB | 28 berkas, 404,6 KB | **−89,9 %** (18 font ikon tidak terpakai hilang) |
+| `select('*')` di source | 8 | 0 | Kolom eksplisit di 8 service |
+| `React.memo` di source | 0 | 1 | `ProductCard` di-memo |
+
+Penyebab utama penurunan ukuran: impor ikon diubah dari
+`import { Ionicons } from '@expo/vector-icons'` menjadi
+`import Ionicons from '@expo/vector-icons/Ionicons'` di 29 berkas layar/komponen sehingga
+bundler hanya menyertakan satu berkas font ikon.
+
+### 7.2 Benchmark formatter lama vs baru (`scripts/benchmark-optimization-tahap5.cjs`)
+
+Kedua implementasi diukur bergantian dalam proses yang sama (9 blok × 4.000 iterasi per
+implementasi, 2.000 pemanasan) dan keluaran diverifikasi identik untuk semua data uji.
+
+| Operasi | Lama mean (µs) | Baru mean (µs) | Percepatan |
+| --- | ---: | ---: | ---: |
+| `formatCurrency` | 16,858 | 0,924 | 18,24× |
+| `formatNumber` | 27,561 | 1,037 | 26,57× |
+| `formatDate` | 86,786 | 9,172 | 9,46× |
+| `formatDateTime` | 212,054 | 17,228 | 12,31× |
+| `formatTime` | 206,313 | 12,408 | 16,63× |
+
+Catatan metodologi: benchmark mikro terpisah (`profile-benchmark.cjs`) menunjukkan variasi
+absolut yang cukup besar antar-run pada laptop (frekuensi CPU/thermal), sehingga kesimpulan
+percepatan diambil dari benchmark perbandingan dalam satu proses yang bergantian; angka
+absolut benchmark terpisah hanya indikatif.
+
+### 7.3 Validasi ulang setelah optimasi
+
+- `npx tsc --noEmit`: 0 error · `npx eslint .`: 0 error/0 warning · `npx expo-doctor`: 20/20.
+- Jest: 30 suite / 210 test lulus; coverage statements **93,2 %** (549/589), branches 79,95 %,
+  functions 90,71 %, lines **93,15 %** (490/526).
+- Audit keamanan statis 100/100 (10/10 kontrol); audit aksesibilitas 27/27 kontras, 23/23
+  Pressable ber-role, 0 pelanggaran.
+- `npx expo export --platform web --output-dir dist-web`: sukses, 101 berkas, 3,82 MB,
+  37 berkas HTML.

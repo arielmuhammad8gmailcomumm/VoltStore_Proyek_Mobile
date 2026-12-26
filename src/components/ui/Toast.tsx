@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { colors, elevation, radius, spacing } from '@/constants/theme';
 import { useToastStore, type ToastType } from '@/stores/toast';
 import { Text } from './Text';

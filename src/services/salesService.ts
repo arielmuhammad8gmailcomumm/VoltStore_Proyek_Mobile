@@ -18,6 +18,12 @@ export interface SaleWithItems extends Sale {
   items: SaleItemWithProduct[];
 }
 
+// Optimasi Tahap 5: kolom eksplisit (tanpa select('*')) untuk payload lebih kecil.
+const SALE_COLUMNS =
+  'id, cashier_id, customer_name, subtotal, discount, total, payment_method, status, created_at';
+const SALE_ITEM_COLUMNS =
+  'id, sale_id, product_id, quantity, unit_price, subtotal, product:products(id, name, unit)';
+
 export const salesService = {
   /** Transaksi kasir: harga & stok divalidasi di database (function). */
   async completeSale(input: CompleteSaleInput): Promise<string> {
@@ -33,7 +39,7 @@ export const salesService = {
   async listSales(limit = 100): Promise<Sale[]> {
     const { data, error } = await supabase
       .from('sales')
-      .select('*')
+      .select(SALE_COLUMNS)
       .order('created_at', { ascending: false })
       .limit(limit);
     checkError(error);
@@ -41,7 +47,7 @@ export const salesService = {
   },
 
   async getSale(id: string): Promise<SaleWithItems | null> {
-    const { data, error } = await supabase.from('sales').select('*').eq('id', id).maybeSingle();
+    const { data, error } = await supabase.from('sales').select(SALE_COLUMNS).eq('id', id).maybeSingle();
     checkError(error);
     if (!data) return null;
 
@@ -53,7 +59,7 @@ export const salesService = {
   async listSaleItems(saleId: string): Promise<SaleItemWithProduct[]> {
     const { data, error } = await supabase
       .from('sale_items')
-      .select('*, product:products(id, name, unit)')
+      .select(SALE_ITEM_COLUMNS)
       .eq('sale_id', saleId);
     checkError(error);
     return (data ?? []) as unknown as SaleItemWithProduct[];

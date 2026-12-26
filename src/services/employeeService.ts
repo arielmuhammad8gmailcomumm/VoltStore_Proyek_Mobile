@@ -4,7 +4,11 @@ import { checkError } from './_helpers';
 
 export const employeeService = {
   async listEmployees(): Promise<Profile[]> {
-    const { data, error } = await supabase.from('profiles').select('*').order('role').order('full_name');
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('id, full_name, role, phone, created_at, updated_at')
+      .order('role')
+      .order('full_name');
     checkError(error);
     return (data ?? []) as Profile[];
   },

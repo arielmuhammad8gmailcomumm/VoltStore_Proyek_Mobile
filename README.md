@@ -97,11 +97,12 @@ docs/                  # Dokumentasi lengkap
 
 - ✅ **TypeScript**: `tsc --noEmit` bersih (0 error)
 - ✅ **ESLint**: bersih (0 masalah)
-- ✅ **Jest**: 30 suite, **210 test lulus** (coverage 93,11 % statements / 93,05 % lines)
+- ✅ **Jest**: 30 suite, **210 test lulus** (coverage 93,2 % statements / 93,15 % lines)
 - ✅ **Expo Doctor**: 20/20 lulus
 - ✅ **Audit keamanan statis**: 100/100 (10/10 kontrol RLS, fungsi, secret)
 - ✅ **Audit aksesibilitas**: 27/27 kontras WCAG AA, 23/23 Pressable ber-role, 0 pelanggaran
-- ✅ **Profiling**: 12 benchmark mikro + bundle Android 8,64 MB (HBC 4,73 MB)
+- ✅ **Profiling**: 12 benchmark mikro + bundle Android 4,80 MB (HBC 4,40 MB) sesudah optimasi Tahap 5 (sebelumnya 8,64 MB / 4,73 MB); formatter Intl 9,5-26,6x lebih cepat; select('*') 8 -> 0
+- **Web statis final**: `dist-web/` hasil `npx expo export --platform web` - 101 berkas, 3,82 MB, 37 halaman HTML (siap unggah ke hosting statis)
 - ✅ Seluruh layar per role, navigasi guard, services, migrasi SQL, RLS, functions, seed tersedia.
 - ⚠️ Pengukuran perangkat fisik (CPU/memori/baterai/FPS) & uji TalkBack, serta integrasi runtime
   ke Supabase live **belum dijalankan** (tidak ada perangkat ADB/kredensial). Protokol, template,
@@ -117,6 +118,15 @@ docs/                  # Dokumentasi lengkap
 - `docs/SECURITY_ACCESSIBILITY.md` — validasi keamanan & aksesibilitas
 - `docs/evidence/` — bukti JSON hasil pengujian & audit
 - `supabase/tests/rls_security_tests.sql` — test RLS/RPC siap dijalankan di Supabase
+
+### Tahap 5 - Final Product, Optimasi, dan Refleksi
+- `docs/REFLECTION.md` - perubahan masalah awal -> produk akhir, berhasil/belum, 4 Sub-CPMK, kebutuhan pengguna, refleksi & kontribusi
+- `docs/RELEASE_NOTES.md` - catatan rilis v1.2.0, kanal distribusi, cara build APK/web/bundle
+- `docs/DEMO_VIDEO_SCRIPT.md` - skrip & storyboard demo video + judul/deskripsi/tag YouTube
+- `docs/POSTER.md`, `docs/poster.html`, `docs/Poster_Tahap5_VoltStore.png` - poster final 2480x3508
+- `docs/Laporan_Tahap5_VoltStore.docx` / `.pdf` - laporan Tahap 5 (salinan di `D:\`)
+- `docs/evidence/optimization-benchmark.json` - benchmark formatter lama vs baru
+- Rilis: tag `v1.2.0`; web statis final `npx expo export --platform web --output-dir dist-web`
 
 ## Lisensi
 

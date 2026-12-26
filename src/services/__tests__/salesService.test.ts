@@ -68,7 +68,9 @@ describe('salesService', () => {
     const rows = await salesService.listSales();
     expect(rows).toEqual([{ id: 's1' }]);
     expect(fromMock).toHaveBeenCalledWith('sales');
-    expect(q.select).toHaveBeenCalledWith('*');
+    const selectArg = q.select.mock.calls[0][0] as string;
+    expect(selectArg).not.toContain('*');
+    expect(selectArg).toContain('total');
     expect(q.order).toHaveBeenCalledWith('created_at', { ascending: false });
     expect(q.limit).toHaveBeenCalledWith(100);
   });

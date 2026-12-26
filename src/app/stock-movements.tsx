@@ -1,6 +1,6 @@
 import { RefreshControl, StyleSheet, View } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Badge, Card, EmptyState, ErrorState, Header, LoadingState, Screen, Text, type BadgeTone } from '@/components/ui';
 import { colors, radius, spacing } from '@/constants/theme';
 import { formatDateTime } from '@/lib/utils';

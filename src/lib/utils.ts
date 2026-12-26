@@ -2,41 +2,59 @@
  * Utilitas umum: format angka, mata uang, tanggal, dan helper kecil.
  */
 
+/**
+ * Formatter Intl di-cache di tingkat modul (optimasi Tahap 5).
+ * Membuat Intl.NumberFormat / Intl.DateTimeFormat berulang kali adalah biaya
+ * terbesar pada daftar panjang; dengan cache, biaya per panggilan turun ke
+ * orde sub-mikrodetik setelah pemanasan.
+ */
+const LOCALE = 'id-ID';
+
+const currencyNumber = new Intl.NumberFormat(LOCALE);
+const plainNumber = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 2 });
+const dateFormatter = new Intl.DateTimeFormat(LOCALE, {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+});
+const timeFormatter = new Intl.DateTimeFormat(LOCALE, {
+  hour: '2-digit',
+  minute: '2-digit',
+});
+
 /** Format angka menjadi mata uang Rupiah, e.g. 1250000 -> "Rp1.250.000". */
 export function formatCurrency(value: number | string | null | undefined): string {
   const n = typeof value === 'string' ? Number(value) : value;
   if (n == null || Number.isNaN(n)) return 'Rp0';
-  return 'Rp' + Math.round(n).toLocaleString('id-ID');
+  return 'Rp' + currencyNumber.format(Math.round(n));
 }
 
 /** Format angka polos tanpa simbol, e.g. 12345.6 -> "12.346". */
 export function formatNumber(value: number | string | null | undefined): string {
   const n = typeof value === 'string' ? Number(value) : value;
   if (n == null || Number.isNaN(n)) return '0';
-  return Number(n).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+  return plainNumber.format(Number(n));
 }
 
 export function formatDate(value: string | Date | null | undefined): string {
   if (!value) return '-';
   const d = typeof value === 'string' ? new Date(value) : value;
   if (Number.isNaN(d.getTime())) return '-';
-  return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+  return dateFormatter.format(d);
 }
 
 export function formatDateTime(value: string | Date | null | undefined): string {
   if (!value) return '-';
   const d = typeof value === 'string' ? new Date(value) : value;
   if (Number.isNaN(d.getTime())) return '-';
-  return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) +
-    ' ' +
-    d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  return `${dateFormatter.format(d)} ${timeFormatter.format(d)}`;
 }
 
 export function formatTime(value: string | Date | null | undefined): string {
   if (!value) return '-';
   const d = typeof value === 'string' ? new Date(value) : value;
   if (Number.isNaN(d.getTime())) return '-';
-  return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  return timeFormatter.format(d);
 }
 
 /** Gabungkan daftar className string (untuk gaya kondisional). */

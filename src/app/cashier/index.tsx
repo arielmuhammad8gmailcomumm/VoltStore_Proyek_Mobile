@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Button, Card, EmptyState, ErrorState, Header, Input, LoadingState, Modal, Screen, SearchBar, Select, Text } from '@/components/ui';
 import { colors, radius, spacing, touchTarget } from '@/constants/theme';
 import { ProductCard } from '@/features/products/common';

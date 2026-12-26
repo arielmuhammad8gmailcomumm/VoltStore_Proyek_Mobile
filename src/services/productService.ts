@@ -21,9 +21,14 @@ export interface ProductInput {
   stock_quantity?: number;
 }
 
+// Optimasi Tahap 5: kolom eksplisit menggantikan select('*') agar payload
+// tidak membawa kolom yang tidak dipakai UI.
+const PRODUCT_COLUMNS =
+  'id, name, barcode, category_id, brand, specification, unit, cost_price, sale_price, min_stock, stock_quantity, is_active, created_by, created_at, updated_at, category:categories(id, name)';
+
 export const productService = {
   async listProducts(params: ProductListParams = {}): Promise<ProductWithCategory[]> {
-    let q = supabase.from('products').select('*, category:categories(id, name)').order('name');
+    let q = supabase.from('products').select(PRODUCT_COLUMNS).order('name');
 
     if (params.search && params.search.trim().length > 0) {
       // Tahap 4 (BUG-T4-01): karakter koma/kurung merusak sintaks filter .or()
@@ -47,7 +52,7 @@ export const productService = {
   async getProduct(id: string): Promise<ProductWithCategory | null> {
     const { data, error } = await supabase
       .from('products')
-      .select('*, category:categories(id, name)')
+      .select(PRODUCT_COLUMNS)
       .eq('id', id)
       .maybeSingle();
     checkError(error);
@@ -57,7 +62,7 @@ export const productService = {
   async findByBarcode(barcode: string): Promise<ProductWithCategory | null> {
     const { data, error } = await supabase
       .from('products')
-      .select('*, category:categories(id, name)')
+      .select(PRODUCT_COLUMNS)
       .eq('barcode', barcode)
       .maybeSingle();
     checkError(error);
@@ -87,7 +92,7 @@ export const productService = {
   },
 
   async listCategories(): Promise<Category[]> {
-    const { data, error } = await supabase.from('categories').select('*').order('name');
+    const { data, error } = await supabase.from('categories').select('id, name, created_at').order('name');
     checkError(error);
     return (data ?? []) as Category[];
   },

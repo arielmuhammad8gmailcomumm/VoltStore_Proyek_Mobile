@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Poster VoltStore - Tugas Besar Pemrograman Mobile</title>
+<style>
+  :root {
+    --navy: #0B1B3A;
+    --blue: #2563EB;
+    --blue-light: #60A5FA;
+    --amber: #F59E0B;
+    --paper: #F5F7FA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1240px; height: 1754px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--navy);
+    color: #fff;
+    position: relative;
+  }
+  .bg-glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 88% 6%, rgba(37,99,235,.55), transparent 42%),
+      radial-gradient(circle at 4% 96%, rgba(245,158,11,.26), transparent 38%),
+      linear-gradient(160deg, #0B1B3A 0%, #0F2450 55%, #0B1B3A 100%);
+  }
+  .bolt {
+    position: absolute; right: -70px; top: 70px; width: 520px; height: 900px;
+    opacity: .08; transform: rotate(12deg);
+  }
+  .page { position: relative; width: 100%; height: 100%; padding: 50px 60px 42px; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 20px; }
+  .logo {
+    width: 88px; height: 88px; border-radius: 24px;
+    background: linear-gradient(145deg, #2563EB, #60A5FA);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 12px 34px rgba(37,99,235,.5);
+  }
+  .logo svg { width: 52px; height: 52px; }
+  .brand h1 { font-size: 64px; letter-spacing: -1.5px; line-height: 1; font-weight: 800; }
+  .brand h1 span { color: var(--blue-light); }
+  .brand p { font-size: 20px; color: #CBD5E1; margin-top: 8px; letter-spacing: .3px; }
+  .badge {
+    border: 2px solid rgba(96,165,250,.55); border-radius: 999px; padding: 12px 22px;
+    font-size: 17px; font-weight: 600; color: #DBEAFE; white-space: nowrap; background: rgba(37,99,235,.18);
+  }
+  .tagline { margin-top: 28px; font-size: 38px; font-weight: 800; line-height: 1.18; letter-spacing: -.6px; }
+  .tagline em { font-style: normal; color: var(--amber); }
+  .sub { margin-top: 10px; font-size: 19px; color: #B8C4DA; line-height: 1.42; max-width: 1080px; }
+
+  .grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 26px; margin-top: 24px; align-items: start; }
+  .panel { background: rgba(255,255,255,.055); border: 1px solid rgba(148,163,184,.22); border-radius: 24px; padding: 22px 24px; }
+  .panel h2 { font-size: 19px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--blue-light); font-weight: 700; margin-bottom: 13px; }
+  .flow { display: flex; flex-direction: column; gap: 11px; }
+  .flow-item { display: flex; gap: 13px; align-items: flex-start; }
+  .flow-item .dot {
+    flex: 0 0 auto; width: 32px; height: 32px; border-radius: 10px; background: rgba(37,99,235,.28);
+    border: 1px solid rgba(96,165,250,.5); display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 15px; color: #BFDBFE;
+  }
+  .flow-item b { display: block; font-size: 18px; margin-bottom: 2px; }
+  .flow-item span { font-size: 15.5px; color: #C7D2E5; line-height: 1.34; }
+  .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  .role { border-radius: 16px; padding: 13px 12px; background: rgba(15,23,42,.55); border: 1px solid rgba(148,163,184,.2); }
+  .role .rname { font-size: 15.5px; font-weight: 800; margin-bottom: 5px; letter-spacing: .3px; }
+  .role.o .rname { color: #FCD34D; }
+  .role.k .rname { color: #93C5FD; }
+  .role.g .rname { color: #86EFAC; }
+  .role p { font-size: 13px; color: #B6C2D8; line-height: 1.32; }
+
+  .shots { display: flex; width: 100%; gap: 12px; justify-content: center; align-items: flex-start; }
+  .shot { flex: 0 0 122px; width: 122px; }
+  .phone { width: 122px; border-radius: 18px; overflow: hidden; border: 2.5px solid rgba(148,163,184,.45); box-shadow: 0 14px 30px rgba(0,0,0,.45); background: #000; }
+  .phone img { width: 122px; height: auto; display: block; }
+  .phone-cap { text-align: center; font-size: 12.5px; color: #C7D2E5; margin-top: 7px; font-weight: 600; line-height: 1.2; }
+
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  .metric { background: rgba(37,99,235,.16); border: 1px solid rgba(96,165,250,.35); border-radius: 15px; padding: 12px 8px; text-align: center; }
+  .metric b { display: block; font-size: 27px; letter-spacing: -.5px; color: #fff; line-height: 1.05; }
+  .metric span { display: block; font-size: 11.5px; color: #B8C4DA; margin-top: 5px; line-height: 1.25; }
+  .metric.amber { background: rgba(245,158,11,.16); border-color: rgba(245,158,11,.42); }
+  .metric.amber b { color: #FDE68A; }
+
+  .stack { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .chip { font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px; background: rgba(15,23,42,.6); border: 1px solid rgba(148,163,184,.28); color: #D6E0F0; }
+
+  .timeline { margin-top: 22px; background: rgba(255,255,255,.055); border: 1px solid rgba(148,163,184,.22); border-radius: 24px; padding: 18px 24px 20px; }
+  .timeline h2 { font-size: 19px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--blue-light); font-weight: 700; margin-bottom: 14px; }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .step { position: relative; background: rgba(15,23,42,.55); border: 1px solid rgba(148,163,184,.22); border-radius: 16px; padding: 12px 12px 13px; }
+  .step .no { font-size: 12px; font-weight: 800; color: #93C5FD; letter-spacing: 1.2px; margin-bottom: 4px; }
+  .step b { display: block; font-size: 15px; margin-bottom: 5px; line-height: 1.22; }
+  .step span { display: block; font-size: 12.5px; color: #B6C2D8; line-height: 1.32; }
+  .step.final { background: rgba(37,99,235,.24); border-color: rgba(96,165,250,.55); }
+
+  footer {
+    margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+    border-top: 1px solid rgba(148,163,184,.28);
+  }
+  .team { font-size: 16px; color: #CBD5E1; line-height: 1.5; }
+  .team b { color: #fff; font-size: 18px; }
+  .repo { text-align: right; font-size: 14.5px; color: #CBD5E1; line-height: 1.5; }
+  .repo b { color: #93C5FD; font-size: 16px; display: block; }
+  .course { font-size: 13.5px; color: #94A3B8; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <svg class="bolt" viewBox="0 0 24 24" fill="#F59E0B"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        </div>
+        <div>
+          <h1>Volt<span>Store</span></h1>
+          <p>Aplikasi Mobile Manajemen Toko Elektrik, Inventaris &amp; Penjualan</p>
+        </div>
+      </div>
+      <div class="badge">Tugas Besar Pemrograman Mobile · 2026</div>
+    </header>
+
+    <div class="tagline">Kelola stok, transaksi, dan laporan toko elektrik <em>dari satu aplikasi</em>.</div>
+    <div class="sub">Dari selisih stok dan kesalahan harga menjadi sistem terpusat dengan RBAC tiga peran, validasi di database, jejak audit, laporan real-time, dan integrasi perangkat — dioptimalkan untuk rilis.</div>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Masalah → Solusi</h2>
+        <div class="flow">
+          <div class="flow-item"><div class="dot">1</div><div><b>Stok selisih &amp; sulit dipantau</b><span>Pergerakan stok tercatat per transaksi; stok kritis otomatis di dashboard; stock opname + approval koreksi.</span></div></div>
+          <div class="flow-item"><div class="dot">2</div><div><b>Kesalahan harga &amp; hitung total</b><span>Harga dan stok divalidasi di database lewat fungsi <i>complete_sale</i> yang atomik.</span></div></div>
+          <div class="flow-item"><div class="dot">3</div><div><b>Produk sulit dicari saat melayani</b><span>Pencarian multi-kolom (nama, merek, spesifikasi, barcode) dan pemindai barcode kamera.</span></div></div>
+          <div class="flow-item"><div class="dot">4</div><div><b>Owner tidak bisa memantau dari luar</b><span>Dashboard mobile: omzet, estimasi laba kotor, produk terlaris, laporan 7/30 hari &amp; bulanan.</span></div></div>
+          <div class="flow-item"><div class="dot">5</div><div><b>Tidak ada pembatasan akses &amp; jejak audit</b><span>RLS 14 tabel + 7 RPC berizin peran; audit_logs hanya bisa dibaca, tidak bisa diubah dari klien.</span></div></div>
+        </div>
+        <div class="roles">
+          <div class="role o"><div class="rname">OWNER</div><p>Dashboard, laporan, produk &amp; harga, supplier, approval, audit, karyawan.</p></div>
+          <div class="role k"><div class="rname">KASIR</div><p>POS cepat, scan barcode, keranjang, diskon, nota digital, riwayat, ajukan pembatalan.</p></div>
+          <div class="role g"><div class="rname">PETUGAS GUDANG</div><p>Stok, penerimaan barang, stock opname, koreksi stok, pergerakan stok.</p></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Tampilan Aplikasi</h2>
+        <div class="shots">
+          <div class="shot">
+            <div class="phone"><img src="../ss_ui/photo_2026-12-01_05-01-39.jpg" alt="Dashboard Owner"></div>
+            <div class="phone-cap">Dashboard Owner</div>
+          </div>
+          <div class="shot">
+            <div class="phone"><img src="../ss_ui/photo_2026-12-01_05-01-49.jpg" alt="Keranjang Kasir"></div>
+            <div class="phone-cap">Keranjang &amp; Checkout</div>
+          </div>
+          <div class="shot">
+            <div class="phone"><img src="../ss_ui/photo_2026-12-01_05-02-02.jpg" alt="Daftar Stok Gudang"></div>
+            <div class="phone-cap">Stok Petugas Gudang</div>
+          </div>
+        </div>
+        <h2 style="margin-top:18px">Hasil Terverifikasi</h2>
+        <div class="metrics">
+          <div class="metric"><b>210</b><span>test otomatis lulus · 30 suite</span></div>
+          <div class="metric"><b>93,2%</b><span>coverage statements</span></div>
+          <div class="metric"><b>100/100</b><span>audit keamanan statis · 10/10 kontrol</span></div>
+          <div class="metric"><b>27/27</b><span>kontras WCAG AA · 0 pelanggaran a11y</span></div>
+          <div class="metric amber"><b>−44,5%</b><span>bundle Android 8,64 → 4,80 MB</span></div>
+          <div class="metric amber"><b>9,5–26,6×</b><span>formatter tanggal &amp; angka lebih cepat</span></div>
+        </div>
+        <h2 style="margin-top:18px">Teknologi</h2>
+        <div class="stack">
+          <span class="chip">React Native 0.88</span>
+          <span class="chip">Expo SDK 58 + Expo Router</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">Supabase (PostgreSQL, Auth, RLS, RPC)</span>
+          <span class="chip">TanStack Query</span>
+          <span class="chip">React Hook Form + Zod</span>
+          <span class="chip">Zustand</span>
+          <span class="chip">Jest 30 · RNTL 14</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="timeline">
+      <h2>Perjalanan Produk — Tahap 1 sampai Tahap 5</h2>
+      <div class="steps">
+        <div class="step"><div class="no">TAHAP 1</div><b>Analisis &amp; Desain</b><span>SRS, ERD 14 tabel, rancangan UI/UX, dan pemetaan kebutuhan tiga peran.</span></div>
+        <div class="step"><div class="no">TAHAP 2</div><b>Implementasi Inti</b><span>Backend Supabase (RLS + 7 RPC), 3 role, 30+ layar, POS, stok, laporan, approval, audit.</span></div>
+        <div class="step"><div class="no">TAHAP 3</div><b>Integrasi API &amp; Perangkat</b><span>Service layer + TanStack Query, offline/error, barcode, LBS, sensor, telephony, notifikasi, lifecycle.</span></div>
+        <div class="step"><div class="no">TAHAP 4</div><b>Testing &amp; Profiling</b><span>210 test (30 suite), 10 bug diperbaiki, audit keamanan 100/100, a11y 0 pelanggaran, profiling.</span></div>
+        <div class="step final"><div class="no">TAHAP 5</div><b>Final Product &amp; Optimasi</b><span>Bundle −44,5%, formatter 9,5–26,6× lebih cepat, build web statis, rilis, poster, refleksi.</span></div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="team">
+        <b>Kelompok TEPRESAK</b><br>
+        Muhammad Ariel Syaputra · 202410370110480 (Ketua, 55%)<br>
+        I An H Kurnia · 202410370110466 (Anggota, 45%)
+      </div>
+      <div class="repo">
+        <b>github.com/arielmuhammad8gmailcomumm/VoltStore_Proyek_Mobile</b>
+        Program Studi Informatika · Fakultas Teknik · Universitas Muhammadiyah Malang
+        <div class="course">Laporan Tahap 5 — Final Product, Optimasi &amp; Refleksi</div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

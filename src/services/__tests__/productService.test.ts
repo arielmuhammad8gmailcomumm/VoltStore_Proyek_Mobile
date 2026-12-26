@@ -28,7 +28,10 @@ describe('productService', () => {
     const rows = await productService.listProducts();
     expect(rows).toEqual([{ id: 'p1' }]);
     expect(fromMock).toHaveBeenCalledWith('products');
-    expect(q.select).toHaveBeenCalledWith('*, category:categories(id, name)');
+    const selectArg = q.select.mock.calls[0][0] as string;
+    expect(selectArg).not.toContain('*');
+    expect(selectArg).toContain('category:categories(id, name)');
+    expect(selectArg).toContain('stock_quantity');
     expect(q.order).toHaveBeenCalledWith('name');
     expect(q.or).not.toHaveBeenCalled();
     expect(q.eq).not.toHaveBeenCalled();

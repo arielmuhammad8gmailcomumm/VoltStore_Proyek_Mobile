@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T14:03:34.061Z",
+  "generatedAt": "2026-12-26T15:32:43.572Z",
   "tool": "scripts/audit-accessibility.cjs",
   "summary": {
     "contrastPairs": 27,

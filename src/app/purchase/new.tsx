@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Button, Card, EmptyState, Header, Input, LoadingState, Screen, SearchBar, Select, Text } from '@/components/ui';
 import { colors, spacing } from '@/constants/theme';
 import { useDebounced } from '@/hooks/use-debounced';

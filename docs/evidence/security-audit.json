@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T14:03:34.881Z",
+  "generatedAt": "2026-12-26T15:32:43.710Z",
   "tool": "scripts/audit-security.cjs",
   "mode": "static (tanpa koneksi Supabase live)",
   "summary": {

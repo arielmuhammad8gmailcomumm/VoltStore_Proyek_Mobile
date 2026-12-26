@@ -33,7 +33,11 @@ export const authService = {
   },
 
   async getProfile(userId: string): Promise<Profile | null> {
-    const { data, error } = await supabase.from('profiles').select('*').eq('id', userId).maybeSingle();
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('id, full_name, role, phone, created_at, updated_at')
+      .eq('id', userId)
+      .maybeSingle();
     checkError(error);
     return (data as Profile | null) ?? null;
   },
