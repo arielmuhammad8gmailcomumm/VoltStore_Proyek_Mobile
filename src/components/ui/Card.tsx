@@ -26,6 +26,7 @@ export function Card({ children, onPress, style, padded = true, elevationLevel =
   return (
     <Pressable
       onPress={onPress}
+      accessibilityRole="button"
       android_ripple={{ color: colors.surfaceAlt }}
       style={({ pressed }) => [baseStyle, pressed ? styles.pressed : null]}
     >

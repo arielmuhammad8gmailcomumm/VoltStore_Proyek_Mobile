@@ -114,7 +114,12 @@ export default function PurchaseForm() {
               <Text variant="label" color={colors.text} style={styles.lineName} numberOfLines={1}>
                 {l.name}
               </Text>
-              <Pressable onPress={() => setLines((prev) => prev.filter((x) => x.product_id !== l.product_id))}>
+              <Pressable
+                onPress={() => setLines((prev) => prev.filter((x) => x.product_id !== l.product_id))}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel={`Hapus ${l.name}`}
+              >
                 <Ionicons name="trash-outline" size={18} color={colors.danger} />
               </Pressable>
             </View>
@@ -162,7 +167,12 @@ export default function PurchaseForm() {
           <Card style={styles.picker}>
             <View style={styles.pickerHeader}>
               <Text variant="title">Pilih Produk</Text>
-              <Pressable onPress={() => setPickerOpen(false)}>
+              <Pressable
+                onPress={() => setPickerOpen(false)}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel="Tutup"
+              >
                 <Ionicons name="close" size={22} color={colors.text} />
               </Pressable>
             </View>
@@ -174,7 +184,13 @@ export default function PurchaseForm() {
                 <EmptyState icon="search-outline" title="Produk tidak ditemukan" />
               ) : (
                 (products.data ?? []).map((p) => (
-                  <Pressable key={p.id} style={styles.pickRow} onPress={() => addLine(p)}>
+                  <Pressable
+                    key={p.id}
+                    style={styles.pickRow}
+                    onPress={() => addLine(p)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Tambah ${p.name}`}
+                  >
                     <View style={styles.pickInfo}>
                       <Text variant="label" color={colors.text}>
                         {p.name}

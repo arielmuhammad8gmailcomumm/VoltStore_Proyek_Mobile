@@ -25,6 +25,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange, s
             key={opt.value}
             onPress={() => onChange(opt.value)}
             accessibilityRole="tab"
+            accessibilityLabel={opt.label}
             accessibilityState={{ selected: active }}
             style={[styles.item, active && styles.itemActive]}
           >

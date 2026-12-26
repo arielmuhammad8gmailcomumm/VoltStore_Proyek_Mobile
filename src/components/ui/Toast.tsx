@@ -23,7 +23,13 @@ export function ToastHost() {
       {toasts.map((t) => {
         const tone = toneMap[t.type];
         return (
-          <View key={t.id} style={[styles.toast, elevation.lg, { backgroundColor: tone.bg }]}>
+          <View
+            key={t.id}
+            accessible
+            accessibilityRole="alert"
+            accessibilityLiveRegion="assertive"
+            style={[styles.toast, elevation.lg, { backgroundColor: tone.bg }]}
+          >
             <Ionicons name={tone.icon} size={18} color={tone.fg} />
             <Text variant="bodySm" color={tone.fg} style={styles.message}>
               {t.message}

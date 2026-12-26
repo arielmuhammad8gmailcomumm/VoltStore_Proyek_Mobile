@@ -68,17 +68,35 @@ export function Input({
           {...rest}
         />
         {isPassword ? (
-          <Pressable onPress={() => setHidden((h) => !h)} hitSlop={8} accessibilityLabel="Tampilkan kata sandi">
+          <Pressable
+            onPress={() => setHidden((h) => !h)}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={hidden ? 'Tampilkan kata sandi' : 'Sembunyikan kata sandi'}
+          >
             <Ionicons name={hidden ? 'eye-outline' : 'eye-off-outline'} size={18} color={colors.textMuted} />
           </Pressable>
-        ) : rightIcon ? (
-          <Pressable onPress={onRightIconPress} hitSlop={8} disabled={!onRightIconPress}>
+        ) : rightIcon && onRightIconPress ? (
+          <Pressable
+            onPress={onRightIconPress}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={label ? `Aksi ${label}` : 'Aksi input'}
+          >
             <Ionicons name={rightIcon} size={18} color={colors.textMuted} />
           </Pressable>
+        ) : rightIcon ? (
+          <Ionicons name={rightIcon} size={18} color={colors.textMuted} />
         ) : null}
       </View>
       {error ? (
-        <Text variant="caption" color={colors.danger} style={styles.helper}>
+        <Text
+          variant="caption"
+          color={colors.danger}
+          style={styles.helper}
+          accessibilityRole="alert"
+          accessibilityLiveRegion="polite"
+        >
           {error}
         </Text>
       ) : hint ? (

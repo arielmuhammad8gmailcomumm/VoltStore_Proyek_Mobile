@@ -6,7 +6,10 @@ import { AppState, type AppStateStatus } from 'react-native';
  * Listener dibersihkan saat unmount agar tidak bocor.
  */
 export function useAppState(): AppStateStatus {
-  const [appState, setAppState] = useState<AppStateStatus>((AppState.currentState ?? 'active') as AppStateStatus);
+  // Lazy initializer: aman bila AppState.currentState bukan string (mis. mock di test)
+  const [appState, setAppState] = useState<AppStateStatus>(
+    () => (typeof AppState.currentState === 'string' ? AppState.currentState : 'active') as AppStateStatus
+  );
 
   useEffect(() => {
     const sub = AppState.addEventListener('change', (next) => setAppState(next));

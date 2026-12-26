@@ -26,7 +26,9 @@ export const productService = {
     let q = supabase.from('products').select('*, category:categories(id, name)').order('name');
 
     if (params.search && params.search.trim().length > 0) {
-      const s = params.search.trim();
+      // Tahap 4 (BUG-T4-01): karakter koma/kurung merusak sintaks filter .or()
+      // PostgREST ("failed to parse logic tree"). Ganti dengan spasi.
+      const s = params.search.trim().replace(/[,()]/g, ' ').replace(/\s+/g, ' ').trim();
       q = q.or(
         `name.ilike.%${s}%,brand.ilike.%${s}%,specification.ilike.%${s}%,barcode.ilike.%${s}%`
       );

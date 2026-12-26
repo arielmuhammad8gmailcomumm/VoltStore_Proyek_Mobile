@@ -21,10 +21,9 @@ export function mapError(err: unknown): Error {
     const m = raw.match(/NOT_FOUND:\s*(.+)/i);
     return new Error(m ? m[1] : 'Data tidak ditemukan.');
   }
-  if (/INVALID/i.test(raw)) {
-    const m = raw.match(/INVALID:\s*(.+)/i);
-    return new Error(m ? m[1] : 'Data yang dimasukkan tidak valid.');
-  }
+  // Tahap 4 (BUG-T4-03): pola spesifik yang mengandung kata "invalid"
+  // ("Invalid login credentials", "invalid jwt") dicek SEBELUM pola generik
+  // /INVALID/ agar pesannya tidak tertimpa "Data tidak valid".
   if (/duplicate key/i.test(raw)) return new Error('Data sudah ada (duplikat).');
   if (/invalid login credentials/i.test(raw)) return new Error('Email atau kata sandi salah.');
   if (/already registered/i.test(raw)) return new Error('Email sudah terdaftar.');
@@ -33,6 +32,10 @@ export function mapError(err: unknown): Error {
   if (/password should be/i.test(raw)) return new Error('Kata sandi minimal 6 karakter.');
   if (/reading 'rest'|reading \"rest\"/i.test(raw)) {
     return new Error('Gagal menghubungi server. Muat ulang aplikasi lalu coba lagi.');
+  }
+  if (/INVALID/i.test(raw)) {
+    const m = raw.match(/INVALID:\s*(.+)/i);
+    return new Error(m ? m[1] : 'Data yang dimasukkan tidak valid.');
   }
   return new Error(raw);
 }

@@ -1,12 +1,24 @@
 # Laporan Pengujian
 
+> **Tahap 4 (Testing dan Profiling)** telah menambahkan 30 suite / **210 test otomatis**
+> (Jest + React Native Testing Library), audit keamanan (100/100), audit aksesibilitas
+> (0 pelanggaran, 27/27 kontras), serta profiling benchmark & bundle. Lihat
+> `docs/TESTING_TAHAP4.md`, `docs/TEST_CASES.md`, `docs/BUG_LOG.md`,
+> `docs/PROFILING_REPORT.md`, dan `docs/SECURITY_ACCESSIBILITY.md`.
+
 ## Yang Sudah Diverifikasi (otomatis, di lingkungan build)
 
 | Pemeriksaan | Perintah | Hasil |
 | --- | --- | --- |
-| TypeScript typecheck | `npx tsc --noEmit` | **0 error** ✅ |
-| Lint | `npx eslint .` | **0 masalah** ✅ |
+| Unit/service/UI test (Jest) | `npm test` | **30 suite, 210 test lulus** ✅ |
+| Coverage | `npm run test:coverage` | **93,11 %** statements, 93,05 % lines ✅ |
+| TypeScript typecheck | `npm run typecheck` (`tsc --noEmit`) | **0 error** ✅ |
+| Lint | `npm run lint` (`eslint .`) | **0 error, 0 warning** ✅ |
 | Kesehatan project | `npx expo-doctor` | **20/20 lulus** ✅ |
+| Audit keamanan statis | `npm run audit:security` | **100/100 (10/10 kontrol)** ✅ |
+| Audit aksesibilitas | `npm run audit:a11y` | **27/27 kontras, 23/23 Pressable, 0 pelanggaran** ✅ |
+| Benchmark mikro | `npm run benchmark` | 12 operasi terukur ✅ |
+| Export Android | `npx expo export --platform android` | 8,64 MB (HBC 4,73 MB) ✅ |
 | Instalasi dependensi | `npm install` | sukses ✅ |
 
 ## Belum Dapat Diverifikasi di Sini
@@ -50,6 +62,15 @@ dilakukan pengguna mengikuti `docs/SUPABASE_SETUP.md`.
 - Gudang mencoba membuat `sales` → ditolak (tidak ada policy + function menolak).
 - Pengguna mencoba menulis `audit_logs` → ditolak.
 - Pengguna mencoba mengubah `profiles.role` miliknya → ditolak (policy self).
+
+### Uji Keamanan Runtime (SQL)
+- Jalankan `supabase/tests/rls_security_tests.sql` di Supabase SQL Editor. Bagian A memeriksa
+  katalog policy/fungsi; Bagian B menguji 9 skenario dengan akun demo dan seluruhnya harus
+  menghasilkan `NOTICE LULUS`.
+
+### Perangkat & Jaringan
+- Matriks perangkat D1–D5 dan kondisi jaringan N1–N10 (offline, 3G lemah, timeout, pindah
+  jaringan, dll.) ada di `docs/TEST_CASES.md` bagian 2 sebagai protokol siap isi.
 
 ## Fitur yang Membutuhkan Konfigurasi Tambahan
 - **Remote push notification**: perlu dev build + FCM/APNs + server.

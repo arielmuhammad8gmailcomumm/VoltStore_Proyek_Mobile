@@ -10,9 +10,9 @@ const tones: Record<BadgeTone, { bg: string; fg: string }> = {
   neutral: { bg: colors.surfaceAlt, fg: colors.textSecondary },
   primary: { bg: colors.primaryLight, fg: colors.primaryDark },
   success: { bg: colors.successLight, fg: colors.success },
-  warning: { bg: colors.warningLight, fg: '#B45309' },
+  warning: { bg: colors.warningLight, fg: colors.warningDark },
   danger: { bg: colors.dangerLight, fg: colors.danger },
-  info: { bg: colors.infoLight, fg: '#0369A1' },
+  info: { bg: colors.infoLight, fg: colors.infoDark },
 };
 
 export interface BadgeProps {

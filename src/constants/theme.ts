@@ -9,7 +9,7 @@ export const colors = {
   // Brand
   primary: '#2563EB',
   primaryDark: '#1D4ED8',
-  primaryLight: '#DBEAFE',
+  primaryLight: '#E8F1FF',
   accent: '#F59E0B',
   volt: '#FACC15',
 
@@ -23,18 +23,24 @@ export const colors = {
   // Text
   text: '#0F172A',
   textSecondary: '#475569',
-  textMuted: '#64748B',
+  // Tahap 4: digelapkan dari #64748B agar memenuhi WCAG AA (>= 4.5:1) di
+  // surfaceAlt (#F1F5F9) dan background (#F5F7FA).
+  textMuted: '#5F6C80',
   textInverse: '#FFFFFF',
   textOnPrimary: '#FFFFFF',
 
   // Semantic
-  success: '#16A34A',
+  // Tahap 4: success & danger digelapkan agar teks/ikon memenuhi WCAG AA di
+  // atas varian Light-nya dan teks putih di atasnya (toast/tombol danger).
+  success: '#15803D',
   successLight: '#DCFCE7',
   warning: '#F59E0B',
+  warningDark: '#B45309',
   warningLight: '#FEF3C7',
-  danger: '#DC2626',
+  danger: '#B91C1C',
   dangerLight: '#FEE2E2',
   info: '#0EA5E9',
+  infoDark: '#0369A1',
   infoLight: '#E0F2FE',
 
   // Misc

@@ -1,0 +1,475 @@
+{
+  "generatedAt": "2026-12-26T14:03:34.061Z",
+  "tool": "scripts/audit-accessibility.cjs",
+  "summary": {
+    "contrastPairs": 27,
+    "contrastPassed": 27,
+    "contrastFailed": 0,
+    "pressablesScanned": 23,
+    "pressablesWithRole": 23,
+    "pressablesWithLabel": 20,
+    "touchTarget": 44,
+    "touchTargetOk": true,
+    "violations": 0,
+    "passed": true
+  },
+  "contrast": [
+    {
+      "foreground": "text",
+      "background": "background",
+      "fgHex": "#0F172A",
+      "bgHex": "#F5F7FA",
+      "ratio": 16.63,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks utama di latar aplikasi"
+    },
+    {
+      "foreground": "text",
+      "background": "surface",
+      "fgHex": "#0F172A",
+      "bgHex": "#FFFFFF",
+      "ratio": 17.85,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks utama di kartu"
+    },
+    {
+      "foreground": "text",
+      "background": "surfaceAlt",
+      "fgHex": "#0F172A",
+      "bgHex": "#F1F5F9",
+      "ratio": 16.3,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks utama di latar sekunder"
+    },
+    {
+      "foreground": "textSecondary",
+      "background": "surface",
+      "fgHex": "#475569",
+      "bgHex": "#FFFFFF",
+      "ratio": 7.58,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks sekunder di kartu"
+    },
+    {
+      "foreground": "textSecondary",
+      "background": "background",
+      "fgHex": "#475569",
+      "bgHex": "#F5F7FA",
+      "ratio": 7.06,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks sekunder di latar aplikasi"
+    },
+    {
+      "foreground": "textSecondary",
+      "background": "surfaceAlt",
+      "fgHex": "#475569",
+      "bgHex": "#F1F5F9",
+      "ratio": 6.92,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks sekunder di latar sekunder"
+    },
+    {
+      "foreground": "textMuted",
+      "background": "surface",
+      "fgHex": "#5F6C80",
+      "bgHex": "#FFFFFF",
+      "ratio": 5.33,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks caption di kartu"
+    },
+    {
+      "foreground": "textMuted",
+      "background": "background",
+      "fgHex": "#5F6C80",
+      "bgHex": "#F5F7FA",
+      "ratio": 4.96,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks caption di latar aplikasi"
+    },
+    {
+      "foreground": "textMuted",
+      "background": "surfaceAlt",
+      "fgHex": "#5F6C80",
+      "bgHex": "#F1F5F9",
+      "ratio": 4.86,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks caption di latar sekunder"
+    },
+    {
+      "foreground": "textOnPrimary",
+      "background": "primary",
+      "fgHex": "#FFFFFF",
+      "bgHex": "#2563EB",
+      "ratio": 5.17,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks tombol primary"
+    },
+    {
+      "foreground": "textOnPrimary",
+      "background": "primaryDark",
+      "fgHex": "#FFFFFF",
+      "bgHex": "#1D4ED8",
+      "ratio": 6.7,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks tombol ditekan"
+    },
+    {
+      "foreground": "textOnPrimary",
+      "background": "danger",
+      "fgHex": "#FFFFFF",
+      "bgHex": "#B91C1C",
+      "ratio": 6.47,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks tombol danger & toast error"
+    },
+    {
+      "foreground": "textOnPrimary",
+      "background": "success",
+      "fgHex": "#FFFFFF",
+      "bgHex": "#15803D",
+      "ratio": 5.02,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks toast sukses"
+    },
+    {
+      "foreground": "textOnPrimary",
+      "background": "text",
+      "fgHex": "#FFFFFF",
+      "bgHex": "#0F172A",
+      "ratio": 17.85,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks toast info"
+    },
+    {
+      "foreground": "primary",
+      "background": "surface",
+      "fgHex": "#2563EB",
+      "bgHex": "#FFFFFF",
+      "ratio": 5.17,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks/link primary di kartu"
+    },
+    {
+      "foreground": "primary",
+      "background": "background",
+      "fgHex": "#2563EB",
+      "bgHex": "#F5F7FA",
+      "ratio": 4.82,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks/link primary di latar aplikasi"
+    },
+    {
+      "foreground": "primary",
+      "background": "primaryLight",
+      "fgHex": "#2563EB",
+      "bgHex": "#E8F1FF",
+      "ratio": 4.54,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Ikon/teks primary di primaryLight"
+    },
+    {
+      "foreground": "primaryDark",
+      "background": "surface",
+      "fgHex": "#1D4ED8",
+      "bgHex": "#FFFFFF",
+      "ratio": 6.7,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks primaryDark di kartu"
+    },
+    {
+      "foreground": "primaryDark",
+      "background": "primaryLight",
+      "fgHex": "#1D4ED8",
+      "bgHex": "#E8F1FF",
+      "ratio": 5.89,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks primaryDark di primaryLight (badge primary)"
+    },
+    {
+      "foreground": "danger",
+      "background": "surface",
+      "fgHex": "#B91C1C",
+      "bgHex": "#FFFFFF",
+      "ratio": 6.47,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks error di kartu"
+    },
+    {
+      "foreground": "danger",
+      "background": "surfaceAlt",
+      "fgHex": "#B91C1C",
+      "bgHex": "#F1F5F9",
+      "ratio": 5.91,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks error di latar sekunder"
+    },
+    {
+      "foreground": "danger",
+      "background": "dangerLight",
+      "fgHex": "#B91C1C",
+      "bgHex": "#FEE2E2",
+      "ratio": 5.3,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks/ikon danger di dangerLight"
+    },
+    {
+      "foreground": "success",
+      "background": "surface",
+      "fgHex": "#15803D",
+      "bgHex": "#FFFFFF",
+      "ratio": 5.02,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks sukses di kartu"
+    },
+    {
+      "foreground": "success",
+      "background": "successLight",
+      "fgHex": "#15803D",
+      "bgHex": "#DCFCE7",
+      "ratio": 4.57,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks sukses di successLight (badge success)"
+    },
+    {
+      "foreground": "warningDark",
+      "background": "warningLight",
+      "fgHex": "#B45309",
+      "bgHex": "#FEF3C7",
+      "ratio": 4.51,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks warning di warningLight (badge warning)"
+    },
+    {
+      "foreground": "infoDark",
+      "background": "infoLight",
+      "fgHex": "#0369A1",
+      "bgHex": "#E0F2FE",
+      "ratio": 5.17,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks info di infoLight (badge info)"
+    },
+    {
+      "foreground": "text",
+      "background": "volt",
+      "fgHex": "#0F172A",
+      "bgHex": "#FACC15",
+      "ratio": 11.66,
+      "required": 4.5,
+      "pass": true,
+      "usage": "Teks gelap di atas aksen kuning"
+    }
+  ],
+  "pressables": [
+    {
+      "file": "src/app/cashier/index.tsx",
+      "line": 142,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    },
+    {
+      "file": "src/app/cashier/index.tsx",
+      "line": 164,
+      "hasRole": true,
+      "hasLabel": false,
+      "selfClosing": false,
+      "iconOnly": false
+    },
+    {
+      "file": "src/app/cashier/index.tsx",
+      "line": 205,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    },
+    {
+      "file": "src/app/cashier/index.tsx",
+      "line": 216,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    },
+    {
+      "file": "src/app/cashier/index.tsx",
+      "line": 228,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    },
+    {
+      "file": "src/app/purchase/new.tsx",
+      "line": 117,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    },
+    {
+      "file": "src/app/purchase/new.tsx",
+      "line": 170,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    },
+    {
+      "file": "src/app/purchase/new.tsx",
+      "line": 187,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": false
+    },
+    {
+      "file": "src/components/ui/Button.tsx",
+      "line": 67,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": false
+    },
+    {
+      "file": "src/components/ui/Card.tsx",
+      "line": 27,
+      "hasRole": true,
+      "hasLabel": false,
+      "selfClosing": false,
+      "iconOnly": false
+    },
+    {
+      "file": "src/components/ui/Header.tsx",
+      "line": 24,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    },
+    {
+      "file": "src/components/ui/Input.tsx",
+      "line": 71,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    },
+    {
+      "file": "src/components/ui/Input.tsx",
+      "line": 80,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    },
+    {
+      "file": "src/components/ui/ListItem.tsx",
+      "line": 38,
+      "hasRole": true,
+      "hasLabel": false,
+      "selfClosing": false,
+      "iconOnly": false
+    },
+    {
+      "file": "src/components/ui/Modal.tsx",
+      "line": 23,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": true,
+      "iconOnly": false
+    },
+    {
+      "file": "src/components/ui/Modal.tsx",
+      "line": 36,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    },
+    {
+      "file": "src/components/ui/SearchBar.tsx",
+      "line": 39,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    },
+    {
+      "file": "src/components/ui/SearchBar.tsx",
+      "line": 49,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    },
+    {
+      "file": "src/components/ui/SegmentedControl.tsx",
+      "line": 24,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": false
+    },
+    {
+      "file": "src/components/ui/Select.tsx",
+      "line": 53,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    },
+    {
+      "file": "src/components/ui/Select.tsx",
+      "line": 84,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": true,
+      "iconOnly": false
+    },
+    {
+      "file": "src/components/ui/Select.tsx",
+      "line": 95,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    },
+    {
+      "file": "src/components/ui/Select.tsx",
+      "line": 113,
+      "hasRole": true,
+      "hasLabel": true,
+      "selfClosing": false,
+      "iconOnly": true
+    }
+  ],
+  "violations": []
+}

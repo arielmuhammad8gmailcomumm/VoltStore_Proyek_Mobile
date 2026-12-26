@@ -139,7 +139,12 @@ export default function CashierPos() {
               product={item}
               onPress={() => addToCart(item)}
               trailing={
-                <Pressable style={styles.addBtn} onPress={() => addToCart(item)} accessibilityLabel={`Tambah ${item.name}`}>
+                <Pressable
+                  style={styles.addBtn}
+                  onPress={() => addToCart(item)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Tambah ${item.name}`}
+                >
                   <Ionicons name="add" size={20} color={colors.white} />
                 </Pressable>
               }
@@ -197,7 +202,12 @@ export default function CashierPos() {
                   </Text>
                 </View>
                 <View style={styles.stepper}>
-                  <Pressable style={styles.stepBtn} onPress={() => setQuantity(line.product.id, line.quantity - 1)}>
+                  <Pressable
+                    style={styles.stepBtn}
+                    onPress={() => setQuantity(line.product.id, line.quantity - 1)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Kurangi ${line.product.name}`}
+                  >
                     <Ionicons name="remove" size={16} color={colors.text} />
                   </Pressable>
                   <Text variant="label" style={styles.qty}>
@@ -205,6 +215,8 @@ export default function CashierPos() {
                   </Text>
                   <Pressable
                     style={styles.stepBtn}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Tambah ${line.product.name}`}
                     onPress={() =>
                       line.quantity < line.product.stock_quantity
                         ? setQuantity(line.product.id, line.quantity + 1)
@@ -213,7 +225,12 @@ export default function CashierPos() {
                   >
                     <Ionicons name="add" size={16} color={colors.text} />
                   </Pressable>
-                  <Pressable style={styles.removeBtn} onPress={() => remove(line.product.id)}>
+                  <Pressable
+                    style={styles.removeBtn}
+                    onPress={() => remove(line.product.id)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Hapus ${line.product.name} dari keranjang`}
+                  >
                     <Ionicons name="trash-outline" size={16} color={colors.danger} />
                   </Pressable>
                 </View>

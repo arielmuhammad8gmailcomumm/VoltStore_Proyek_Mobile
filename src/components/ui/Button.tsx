@@ -67,6 +67,7 @@ export function Button({
     <Pressable
       onPress={isDisabled ? undefined : onPress}
       disabled={isDisabled}
+      hitSlop={size === 'sm' ? { top: 4, bottom: 4 } : undefined}
       accessibilityRole="button"
       accessibilityState={{ disabled: isDisabled, busy: loading }}
       accessibilityLabel={title}

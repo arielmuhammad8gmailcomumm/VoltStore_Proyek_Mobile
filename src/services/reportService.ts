@@ -29,6 +29,18 @@ function startOfMonth(d = new Date()): string {
   return x.toISOString();
 }
 
+/**
+ * Kunci tanggal lokal YYYY-MM-DD. Tahap 4 (BUG-T4-02): sebelumnya laporan
+ * mengelompokkan penjualan dengan `created_at.slice(0, 10)` (tanggal UTC),
+ * sehingga transaksi dini hari WIB (00:00-06:59) masuk ke hari sebelumnya.
+ */
+function localDateKey(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 async function listCompletedSales(fromIso: string): Promise<{ id: string; total: number }[]> {
   const { data, error } = await supabase
     .from('sales')
@@ -154,7 +166,7 @@ export const reportService = {
     const byDate = new Map<string, SalesReportRow>();
     for (const raw of data ?? []) {
       const row = raw as { created_at: string; total: number };
-      const key = row.created_at.slice(0, 10);
+      const key = localDateKey(new Date(row.created_at));
       const cur = byDate.get(key) ?? { date: key, revenue: 0, transactions: 0 };
       cur.revenue += Number(row.total);
       cur.transactions += 1;

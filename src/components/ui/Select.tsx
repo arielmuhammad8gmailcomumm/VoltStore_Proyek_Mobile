@@ -55,6 +55,8 @@ export function Select<T extends string | number>({
         disabled={disabled}
         accessibilityRole="button"
         accessibilityLabel={label}
+        accessibilityValue={{ text: selected ? selected.label : placeholder }}
+        accessibilityState={{ disabled, expanded: open }}
         style={[
           styles.field,
           { borderColor: error ? colors.danger : colors.border, backgroundColor: disabled ? colors.surfaceAlt : colors.surface },
@@ -66,17 +68,40 @@ export function Select<T extends string | number>({
         <Ionicons name="chevron-down" size={18} color={colors.textMuted} />
       </Pressable>
       {error ? (
-        <Text variant="caption" color={colors.danger} style={styles.helper}>
+        <Text
+          variant="caption"
+          color={colors.danger}
+          style={styles.helper}
+          accessibilityRole="alert"
+          accessibilityLiveRegion="polite"
+        >
           {error}
         </Text>
       ) : null}
 
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-        <Pressable style={styles.backdrop} onPress={() => setOpen(false)}>
-          <Pressable style={styles.sheet} onPress={(e) => e.stopPropagation()}>
-            <Text variant="title" style={styles.sheetTitle}>
-              {modalTitle ?? label ?? 'Pilih opsi'}
-            </Text>
+        <View style={styles.root}>
+          <Pressable
+            style={styles.backdrop}
+            onPress={() => setOpen(false)}
+            accessibilityRole="button"
+            accessibilityLabel="Tutup"
+          />
+          <View style={styles.sheet} accessibilityViewIsModal>
+            <View style={styles.sheetHeader}>
+              <Text variant="title" style={styles.sheetTitle}>
+                {modalTitle ?? label ?? 'Pilih opsi'}
+              </Text>
+              <Pressable
+                onPress={() => setOpen(false)}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel="Tutup"
+                style={styles.closeBtn}
+              >
+                <Ionicons name="close" size={20} color={colors.textSecondary} />
+              </Pressable>
+            </View>
             <FlatList
               data={options}
               keyExtractor={(item) => String(item.value)}
@@ -87,6 +112,9 @@ export function Select<T extends string | number>({
                 return (
                   <Pressable
                     style={styles.option}
+                    accessibilityRole="button"
+                    accessibilityLabel={item.label}
+                    accessibilityState={{ selected: isSelected }}
                     onPress={() => {
                       onChange(item.value);
                       setOpen(false);
@@ -101,8 +129,8 @@ export function Select<T extends string | number>({
               }}
               ListEmptyComponent={<Text variant="bodySm">Tidak ada opsi.</Text>}
             />
-          </Pressable>
-        </Pressable>
+          </View>
+        </View>
       </Modal>
     </View>
   );
@@ -122,10 +150,14 @@ const styles = StyleSheet.create({
   },
   value: { flex: 1, fontSize: typography.md },
   helper: { marginTop: spacing.xs },
+  root: { flex: 1, justifyContent: 'flex-end' },
   backdrop: {
-    flex: 1,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
     backgroundColor: colors.overlay,
-    justifyContent: 'flex-end',
   },
   sheet: {
     backgroundColor: colors.surface,
@@ -134,7 +166,21 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     maxHeight: '70%',
   },
-  sheetTitle: { marginBottom: spacing.md },
+  sheetHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: spacing.md,
+  },
+  sheetTitle: { flex: 1, marginRight: spacing.sm },
+  closeBtn: {
+    width: 32,
+    height: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radius.full,
+    backgroundColor: colors.surfaceAlt,
+  },
   list: { maxHeight: 420 },
   option: {
     flexDirection: 'row',

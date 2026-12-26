@@ -36,12 +36,22 @@ export function SearchBar({
         accessibilityLabel={placeholder}
       />
       {value.length > 0 ? (
-        <Pressable onPress={() => onChangeText('')} hitSlop={8} accessibilityLabel="Bersihkan pencarian">
+        <Pressable
+          onPress={() => onChangeText('')}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel="Bersihkan pencarian"
+        >
           <Ionicons name="close-circle" size={18} color={colors.textMuted} />
         </Pressable>
       ) : null}
       {rightIcon ? (
-        <Pressable onPress={onRightIconPress} hitSlop={8} accessibilityLabel="Aksi pencarian">
+        <Pressable
+          onPress={onRightIconPress}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel="Aksi pencarian"
+        >
           <Ionicons name={rightIcon} size={20} color={colors.primary} />
         </Pressable>
       ) : null}

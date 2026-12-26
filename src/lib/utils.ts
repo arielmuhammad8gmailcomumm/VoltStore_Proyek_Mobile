@@ -47,9 +47,9 @@ export function cn(...parts: (string | false | null | undefined)[]): string {
 /** Ambil inisial dari nama lengkap, e.g. "Budi Santoso" -> "BS". */
 export function initials(name: string | null | undefined): string {
   if (!name) return '?';
-  return name
-    .trim()
-    .split(/\s+/)
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return '?';
+  return parts
     .slice(0, 2)
     .map((w) => w[0]?.toUpperCase() ?? '')
     .join('');

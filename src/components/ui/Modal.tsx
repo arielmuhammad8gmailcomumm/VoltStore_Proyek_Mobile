@@ -1,5 +1,6 @@
 import React from 'react';
 import { Modal as RNModal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { colors, radius, spacing } from '@/constants/theme';
 import { Text } from './Text';
 
@@ -11,13 +12,38 @@ export interface ModalProps {
   scrollable?: boolean;
 }
 
+/**
+ * Bottom-sheet modal. Backdrop dan tombol tutup dapat diakses pembaca layar
+ * (role button + label "Tutup"); sheet ditandai accessibilityViewIsModal.
+ */
 export function Modal({ visible, onClose, title, children, scrollable = false }: ModalProps) {
   return (
     <RNModal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable style={styles.backdrop} onPress={onClose}>
-        <Pressable style={styles.sheet} onPress={(e) => e.stopPropagation()}>
+      <View style={styles.root}>
+        <Pressable
+          style={styles.backdrop}
+          onPress={onClose}
+          accessibilityRole="button"
+          accessibilityLabel="Tutup"
+        />
+        <View style={styles.sheet} accessibilityViewIsModal>
           <View style={styles.handle} />
-          {title ? <Text variant="title" style={styles.title}>{title}</Text> : null}
+          {title ? (
+            <View style={styles.headerRow}>
+              <Text variant="title" style={styles.title}>
+                {title}
+              </Text>
+              <Pressable
+                onPress={onClose}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel="Tutup"
+                style={styles.closeBtn}
+              >
+                <Ionicons name="close" size={20} color={colors.textSecondary} />
+              </Pressable>
+            </View>
+          ) : null}
           {scrollable ? (
             <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
               {children}
@@ -25,14 +51,22 @@ export function Modal({ visible, onClose, title, children, scrollable = false }:
           ) : (
             children
           )}
-        </Pressable>
-      </Pressable>
+        </View>
+      </View>
     </RNModal>
   );
 }
 
 const styles = StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: colors.overlay, justifyContent: 'flex-end' },
+  root: { flex: 1, justifyContent: 'flex-end' },
+  backdrop: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: colors.overlay,
+  },
   sheet: {
     backgroundColor: colors.surface,
     borderTopLeftRadius: radius['2xl'],
@@ -48,5 +82,19 @@ const styles = StyleSheet.create({
     backgroundColor: colors.borderStrong,
     marginBottom: spacing.md,
   },
-  title: { marginBottom: spacing.md },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: spacing.md,
+  },
+  title: { flex: 1, marginRight: spacing.sm },
+  closeBtn: {
+    width: 32,
+    height: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radius.full,
+    backgroundColor: colors.surfaceAlt,
+  },
 });

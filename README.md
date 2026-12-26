@@ -62,6 +62,12 @@ Supabase (lihat panduan setup).
 | `npm start` / `npx expo start` | Menjalankan Metro bundler + Expo Go |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint (`expo lint`) |
+| `npm test` | Jest — 30 suite / 210 test (unit, service, hook, UI, accessibility) |
+| `npm run test:coverage` | Jest + laporan coverage |
+| `npm run audit:a11y` | Audit kontras WCAG & atribut aksesibilitas Pressable |
+| `npm run audit:security` | Audit keamanan statis (RLS, fungsi, secret) |
+| `npm run benchmark` | Benchmark mikro jalur panas (Node) |
+| `node scripts/profile-bundle.cjs` | Analisis ukuran bundle `dist/` + audit statis source |
 | `npx expo-doctor` | Pemeriksaan kesehatan project |
 
 ## Struktur Project
@@ -91,10 +97,26 @@ docs/                  # Dokumentasi lengkap
 
 - ✅ **TypeScript**: `tsc --noEmit` bersih (0 error)
 - ✅ **ESLint**: bersih (0 masalah)
+- ✅ **Jest**: 30 suite, **210 test lulus** (coverage 93,11 % statements / 93,05 % lines)
 - ✅ **Expo Doctor**: 20/20 lulus
+- ✅ **Audit keamanan statis**: 100/100 (10/10 kontrol RLS, fungsi, secret)
+- ✅ **Audit aksesibilitas**: 27/27 kontras WCAG AA, 23/23 Pressable ber-role, 0 pelanggaran
+- ✅ **Profiling**: 12 benchmark mikro + bundle Android 8,64 MB (HBC 4,73 MB)
 - ✅ Seluruh layar per role, navigasi guard, services, migrasi SQL, RLS, functions, seed tersedia.
-- ⚠️ Integrasi runtime ke Supabase **belum diuji** terhadap project Supabase live (memerlukan
-  project & credential milik pengguna). Lihat `docs/TESTING.md` untuk rincian.
+- ⚠️ Pengukuran perangkat fisik (CPU/memori/baterai/FPS) & uji TalkBack, serta integrasi runtime
+  ke Supabase live **belum dijalankan** (tidak ada perangkat ADB/kredensial). Protokol, template,
+  dan SQL test tersedia di `docs/TESTING_TAHAP4.md`, `docs/TEST_CASES.md`,
+  `docs/PROFILING_REPORT.md`, `docs/SECURITY_ACCESSIBILITY.md`, dan
+  `supabase/tests/rls_security_tests.sql`.
+
+### Tahap 4 — Testing dan Profiling
+- `docs/TESTING_TAHAP4.md` — ringkasan Tahap 4 & jawaban 5 pertanyaan
+- `docs/TEST_CASES.md` — test case otomatis + matriks perangkat × kondisi jaringan
+- `docs/BUG_LOG.md` — 10 bug (BUG-T4-01 s.d. BUG-T4-10) + perbaikan
+- `docs/PROFILING_REPORT.md` — benchmark, bundle, audit statis, protokol profiling perangkat
+- `docs/SECURITY_ACCESSIBILITY.md` — validasi keamanan & aksesibilitas
+- `docs/evidence/` — bukti JSON hasil pengujian & audit
+- `supabase/tests/rls_security_tests.sql` — test RLS/RPC siap dijalankan di Supabase
 
 ## Lisensi
 

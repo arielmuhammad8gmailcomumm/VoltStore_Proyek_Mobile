@@ -1,0 +1,209 @@
+{
+  "generatedAt": "2026-12-26T14:03:34.881Z",
+  "tool": "scripts/audit-security.cjs",
+  "mode": "static (tanpa koneksi Supabase live)",
+  "summary": {
+    "checks": 10,
+    "passed": 10,
+    "failed": 0,
+    "score": 100,
+    "passedAll": true
+  },
+  "tables": {
+    "total": 14,
+    "rlsEnabled": 14,
+    "list": [
+      "profiles",
+      "categories",
+      "products",
+      "suppliers",
+      "stock_movements",
+      "purchases",
+      "purchase_items",
+      "sales",
+      "sale_items",
+      "cancellation_requests",
+      "stock_correction_requests",
+      "approval_records",
+      "audit_logs",
+      "notifications"
+    ]
+  },
+  "functions": [
+    {
+      "name": "log_audit",
+      "securityDefiner": true,
+      "hasSearchPath": true
+    },
+    {
+      "name": "notify_user",
+      "securityDefiner": true,
+      "hasSearchPath": true
+    },
+    {
+      "name": "notify_role",
+      "securityDefiner": true,
+      "hasSearchPath": true
+    },
+    {
+      "name": "audit_product_price_change",
+      "securityDefiner": true,
+      "hasSearchPath": true
+    },
+    {
+      "name": "complete_sale",
+      "securityDefiner": true,
+      "hasSearchPath": true
+    },
+    {
+      "name": "receive_purchase",
+      "securityDefiner": true,
+      "hasSearchPath": true
+    },
+    {
+      "name": "request_cancellation",
+      "securityDefiner": true,
+      "hasSearchPath": true
+    },
+    {
+      "name": "review_cancellation",
+      "securityDefiner": true,
+      "hasSearchPath": true
+    },
+    {
+      "name": "request_stock_correction",
+      "securityDefiner": true,
+      "hasSearchPath": true
+    },
+    {
+      "name": "review_stock_correction",
+      "securityDefiner": true,
+      "hasSearchPath": true
+    },
+    {
+      "name": "adjust_stock",
+      "securityDefiner": true,
+      "hasSearchPath": true
+    }
+  ],
+  "rpc": [
+    {
+      "name": "complete_sale",
+      "exists": true,
+      "hasAuthUid": true,
+      "hasRoleCheck": true,
+      "hasUnauth": true,
+      "pass": true
+    },
+    {
+      "name": "receive_purchase",
+      "exists": true,
+      "hasAuthUid": true,
+      "hasRoleCheck": true,
+      "hasUnauth": true,
+      "pass": true
+    },
+    {
+      "name": "request_cancellation",
+      "exists": true,
+      "hasAuthUid": true,
+      "hasRoleCheck": true,
+      "hasUnauth": true,
+      "pass": true
+    },
+    {
+      "name": "review_cancellation",
+      "exists": true,
+      "hasAuthUid": true,
+      "hasRoleCheck": true,
+      "hasUnauth": true,
+      "pass": true
+    },
+    {
+      "name": "request_stock_correction",
+      "exists": true,
+      "hasAuthUid": true,
+      "hasRoleCheck": true,
+      "hasUnauth": true,
+      "pass": true
+    },
+    {
+      "name": "review_stock_correction",
+      "exists": true,
+      "hasAuthUid": true,
+      "hasRoleCheck": true,
+      "hasUnauth": true,
+      "pass": true
+    },
+    {
+      "name": "adjust_stock",
+      "exists": true,
+      "hasAuthUid": true,
+      "hasRoleCheck": true,
+      "hasUnauth": true,
+      "pass": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "RLS-01",
+      "title": "Seluruh tabel mengaktifkan Row Level Security",
+      "pass": true,
+      "detail": "14 tabel terdeteksi; 14 mengaktifkan RLS; tanpa RLS: -"
+    },
+    {
+      "id": "RLS-02",
+      "title": "audit_logs tidak dapat ditulis langsung oleh client (append-only)",
+      "pass": true,
+      "detail": "policy audit_logs: audit_logs_select(select)"
+    },
+    {
+      "id": "FN-01",
+      "title": "Semua fungsi SECURITY DEFINER menetapkan search_path",
+      "pass": true,
+      "detail": "11 fungsi SECURITY DEFINER; tanpa search_path: -"
+    },
+    {
+      "id": "FN-02",
+      "title": "7 RPC bisnis memeriksa auth.uid() dan role pemanggil",
+      "pass": true,
+      "detail": "complete_sale:OK, receive_purchase:OK, request_cancellation:OK, review_cancellation:OK, request_stock_correction:OK, review_stock_correction:OK, adjust_stock:OK"
+    },
+    {
+      "id": "FN-03",
+      "title": "Helper internal di-revoke dari public, anon, authenticated",
+      "pass": true,
+      "detail": "log_audit:OK, notify_user:OK, notify_role:OK"
+    },
+    {
+      "id": "SEC-01",
+      "title": "Tidak ada service_role key / secret hardcoded di src/",
+      "pass": true,
+      "detail": "124 file dipindai, tidak ada temuan"
+    },
+    {
+      "id": "SEC-02",
+      "title": ".env diabaikan .gitignore dan tidak ter-track Git",
+      "pass": true,
+      "detail": "gitignore=ya; ter-track=tidak"
+    },
+    {
+      "id": "SEC-03",
+      "title": "Konfigurasi klien hanya membaca EXPO_PUBLIC_SUPABASE_URL & publishable/anon key",
+      "pass": true,
+      "detail": "src/constants/config.ts memakai env publishable"
+    },
+    {
+      "id": "SEC-04",
+      "title": "Token sesi disimpan di Expo SecureStore pada perangkat native",
+      "pass": true,
+      "detail": "secureStorage memakai expo-secure-store"
+    },
+    {
+      "id": "RLS-03",
+      "title": "Tabel sales & sale_items tidak memiliki policy tulis langsung (hanya via RPC)",
+      "pass": true,
+      "detail": "tidak ada policy tulis langsung"
+    }
+  ]
+}
