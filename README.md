@@ -69,6 +69,8 @@ Supabase (lihat panduan setup).
 | `npm run benchmark` | Benchmark mikro jalur panas (Node) |
 | `node scripts/profile-bundle.cjs` | Analisis ukuran bundle `dist/` + audit statis source |
 | `npx expo-doctor` | Pemeriksaan kesehatan project |
+| `node scripts/explainer/bundle-standalone.cjs` | Bundel video interaktif menjadi satu HTML mandiri (`D:\VoltStore_Interactive_Explainer.html` + salinan `docs\`) |
+| `node scripts/explainer/render.cjs --workers 5` | Render ulang video explainer 1080p30 (`D:\VoltStore_Explainer_1080p.mp4` + salinan `docs\`) |
 
 ## Struktur Project
 
@@ -126,6 +128,11 @@ docs/                  # Dokumentasi lengkap
 - `docs/POSTER.md`, `docs/poster.html`, `docs/Poster_Tahap5_VoltStore.png` - poster final 2480x3508
 - `docs/Laporan_Tahap5_VoltStore.docx` / `.pdf` - laporan Tahap 5 (salinan di `D:\`)
 - `docs/evidence/optimization-benchmark.json` - benchmark formatter lama vs baru
+- **Video explainer interaktif** — `docs/EXPLAINER_VIDEO.md`: video final 1920×1080 30 fps
+  (03:25, H.264 + AAC) di `D:\VoltStore_Explainer_1080p.mp4` + `docs/VoltStore_Explainer_1080p.mp4`,
+  dan halaman interaktif mandiri satu berkas di `D:\VoltStore_Interactive_Explainer.html` +
+  `docs/VoltStore_Interactive_Explainer.html` (play/pause, scrubber, 11 bab, panel Detail
+  Teknologi; sumber di `media/explainer/`, pipeline di `scripts/explainer/`)
 - Rilis: tag `v1.2.0`; web statis final `npx expo export --platform web --output-dir dist-web`
 
 ## Lisensi

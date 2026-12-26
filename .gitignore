@@ -43,3 +43,9 @@ yarn-error.*
 # Output
 *.log
 coverage/
+
+# Explainer video scratch (sources stay tracked; big/intermediate render files do not)
+media/explainer/preview/
+media/explainer/audio/*.wav
+media/explainer/audio/test.mp3
+media/ref/

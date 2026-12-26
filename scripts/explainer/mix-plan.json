@@ -1,0 +1,83 @@
+{
+  "total": 205.23,
+  "lead": 0.65,
+  "scenes": [
+    {
+      "id": "s01",
+      "start": 0,
+      "voStart": 0.65,
+      "voDur": 10.8,
+      "dur": 12.15
+    },
+    {
+      "id": "s02",
+      "start": 12.15,
+      "voStart": 0.65,
+      "voDur": 18.144,
+      "dur": 19.49
+    },
+    {
+      "id": "s03",
+      "start": 31.64,
+      "voStart": 0.65,
+      "voDur": 15.504,
+      "dur": 16.85
+    },
+    {
+      "id": "s04",
+      "start": 48.49,
+      "voStart": 0.65,
+      "voDur": 20.064,
+      "dur": 21.41
+    },
+    {
+      "id": "s05",
+      "start": 69.9,
+      "voStart": 0.65,
+      "voDur": 22.44,
+      "dur": 23.79
+    },
+    {
+      "id": "s06",
+      "start": 93.69,
+      "voStart": 0.65,
+      "voDur": 15.6,
+      "dur": 16.95
+    },
+    {
+      "id": "s07",
+      "start": 110.64,
+      "voStart": 0.65,
+      "voDur": 11.928,
+      "dur": 13.28
+    },
+    {
+      "id": "s08",
+      "start": 123.92,
+      "voStart": 0.65,
+      "voDur": 20.064,
+      "dur": 21.41
+    },
+    {
+      "id": "s09",
+      "start": 145.33,
+      "voStart": 0.65,
+      "voDur": 21.072,
+      "dur": 22.42
+    },
+    {
+      "id": "s10",
+      "start": 167.75,
+      "voStart": 0.65,
+      "voDur": 20.16,
+      "dur": 21.51
+    },
+    {
+      "id": "s11",
+      "start": 189.26,
+      "voStart": 0.65,
+      "voDur": 14.616,
+      "dur": 15.97
+    }
+  ]
+}

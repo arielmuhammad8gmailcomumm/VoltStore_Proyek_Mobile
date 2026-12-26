@@ -1,0 +1,57 @@
+{
+  "s01": {
+    "chapter": "Pembuka",
+    "title": "TOKO ELEKTRIK, MASIH MANUAL?",
+    "vo": 10.8
+  },
+  "s02": {
+    "chapter": "Masalah",
+    "title": "LIMA MASALAH UTAMA",
+    "vo": 18.144
+  },
+  "s03": {
+    "chapter": "Solusi",
+    "title": "SATU APLIKASI, TIGA PERAN",
+    "vo": 15.504
+  },
+  "s04": {
+    "chapter": "Owner",
+    "title": "OWNER: PANTAU DARI MANA SAJA",
+    "vo": 20.064
+  },
+  "s05": {
+    "chapter": "Kasir",
+    "title": "KASIR: CEPAT, TANPA SALAH HITUNG",
+    "vo": 22.44
+  },
+  "s06": {
+    "chapter": "Gudang",
+    "title": "GUDANG: STOK SELALU TERKONTROL",
+    "vo": 15.6
+  },
+  "s07": {
+    "chapter": "Perangkat",
+    "title": "TERHUBUNG DENGAN PERANGKAT",
+    "vo": 11.928
+  },
+  "s08": {
+    "chapter": "Teknologi",
+    "title": "TEKNOLOGI: FRONTEND & STATE",
+    "vo": 20.064
+  },
+  "s09": {
+    "chapter": "Backend",
+    "title": "TEKNOLOGI: BACKEND & KEAMANAN",
+    "vo": 21.072
+  },
+  "s10": {
+    "chapter": "Kualitas",
+    "title": "TERUJI & TEROPTIMASI",
+    "vo": 20.16
+  },
+  "s11": {
+    "chapter": "Penutup",
+    "title": "VOLTSTORE",
+    "vo": 14.616
+  }
+}

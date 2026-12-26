@@ -1,0 +1,73 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+6%",
+  "pitch": "-2Hz",
+  "scenes": [
+    {
+      "id": "s01",
+      "chapter": "Pembuka",
+      "title": "TOKO ELEKTRIK, MASIH MANUAL?",
+      "narration": "Stok selisih, harga salah hitung, catatan bon hilang. Mengelola toko elektrik dengan cara manual seperti ini jelas melelahkan. Tenang, ada solusinya."
+    },
+    {
+      "id": "s02",
+      "chapter": "Masalah",
+      "title": "LIMA MASALAH UTAMA",
+      "narration": "Lima masalah utamanya: stok sering selisih dan restok tak terpantau. Harga dan total belanja rawan salah hitung. Produk dengan banyak merek dan spesifikasi sulit dicari. Pemilik tak bisa memantau toko dari luar. Dan tanpa pembatasan akses, data penting rawan berubah tanpa jejak."
+    },
+    {
+      "id": "s03",
+      "chapter": "Solusi",
+      "title": "SATU APLIKASI, TIGA PERAN",
+      "narration": "Kenalkan VoltStore! Aplikasi mobile manajemen toko elektrik, inventaris, dan penjualan. Satu aplikasi dengan tiga peran: Owner, Kasir, dan Petugas Gudang. Semua aturan bisnis dijaga langsung di database."
+    },
+    {
+      "id": "s04",
+      "chapter": "Owner",
+      "title": "OWNER: PANTAU DARI MANA SAJA",
+      "narration": "Untuk Owner, dashboard langsung menampilkan omzet, estimasi laba kotor, produk terlaris, dan peringatan stok kritis. Laporan tujuh hari, tiga puluh hari, atau bulanan tinggal dipilih. Owner juga mengelola produk dan harga, menyetujui pembatalan atau koreksi stok, dan membaca audit log yang tidak bisa diubah dari aplikasi."
+    },
+    {
+      "id": "s05",
+      "chapter": "Kasir",
+      "title": "KASIR: CEPAT, TANPA SALAH HITUNG",
+      "narration": "Di sisi kasir, transaksi berlangsung cepat. Cari produk atau scan barcode, masukkan ke keranjang, atur jumlah, beri diskon, pilih metode pembayaran, lalu simpan. Harga dan stok divalidasi ulang di database lewat fungsi complete sale, jadi tidak ada harga siluman. Nota digital langsung tampil, dan pembatalan bisa diajukan menunggu persetujuan Owner."
+    },
+    {
+      "id": "s06",
+      "chapter": "Gudang",
+      "title": "GUDANG: STOK SELALU TERKONTROL",
+      "narration": "Petugas gudang melihat daftar stok kritis, mencatat penerimaan barang, melakukan stock opname, dan mengajukan koreksi stok. Setiap perubahan tercatat sebagai pergerakan stok. Koreksi pun harus disetujui Owner, sehingga stok selalu bisa dipertanggungjawabkan."
+    },
+    {
+      "id": "s07",
+      "chapter": "Perangkat",
+      "title": "TERHUBUNG DENGAN PERANGKAT",
+      "narration": "VoltStore juga memanfaatkan fitur perangkat: kamera untuk scan barcode, lokasi toko dengan GPS, sensor, telepon dan SMS ke supplier, notifikasi, serta banner offline dengan tombol coba lagi."
+    },
+    {
+      "id": "s08",
+      "chapter": "Teknologi",
+      "title": "TEKNOLOGI: FRONTEND & STATE",
+      "narration": "Di balik layar, VoltStore dibangun dengan React Native nol koma delapan delapan dan Expo SDK lima puluh delapan, memakai Expo Router dan TypeScript. State dikelola Zustand, data jaringan lewat TanStack Query, dan form divalidasi React Hook Form plus Zod. Tampilannya memakai komponen aksesibel yang diuji dengan Jest dan React Native Testing Library."
+    },
+    {
+      "id": "s09",
+      "chapter": "Backend",
+      "title": "TEKNOLOGI: BACKEND & KEAMANAN",
+      "narration": "Backend-nya Supabase: PostgreSQL dengan Row Level Security di empat belas tabel, autentikasi, dan tujuh fungsi bisnis atomik yang berjalan aman di database. Perangkat keras dimanfaatkan lewat Expo Camera, Location, Sensors, Notifications, Network, Linking, dan App State. Token sesi disimpan aman di Secure Store."
+    },
+    {
+      "id": "s10",
+      "chapter": "Kualitas",
+      "title": "TERUJI & TEROPTIMASI",
+      "narration": "Kualitasnya sudah diuji. Tiga puluh suite dengan dua ratus sepuluh test otomatis lulus, cakupan kode sembilan puluh tiga koma dua persen, audit keamanan seratus dari seratus, dan nol pelanggaran aksesibilitas. Di Tahap lima, ukuran bundle turun empat puluh empat koma lima persen, dan formatter tanggal serta angka menjadi sembilan sampai dua puluh enam kali lebih cepat."
+    },
+    {
+      "id": "s11",
+      "chapter": "Penutup",
+      "title": "VOLTSTORE",
+      "narration": "VoltStore. Kelola stok, transaksi, dan laporan toko elektrik dari satu aplikasi. Kode sumber, dokumentasi, poster, dan laporan tersedia di repositori GitHub kelompok TEPRESAK. Terima kasih!"
+    }
+  ]
+}

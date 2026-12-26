@@ -1,5 +1,30 @@
 # Changelog
 
+## [Unreleased] — Video Explainer Interaktif
+
+### Ditambahkan
+- **Video explainer final** 1920×1080 30 fps (03:25,23 · 6.157 frame · H.264 High + AAC-LC 192 kbps,
+  61,0 MB) di `D:\VoltStore_Explainer_1080p.mp4` dan `docs/VoltStore_Explainer_1080p.mp4`:
+  11 bab bergaya papan tulis elektrik dengan narasi TTS Indonesia, musik latar & SFX, karakter
+  paper-cut, dan screenshot UI asli VoltStore.
+- **Halaman interaktif mandiri** satu berkas (7,96 MB) di `D:\VoltStore_Interactive_Explainer.html`
+  dan `docs/VoltStore_Interactive_Explainer.html`: play/pause, scrubber, 11 bab yang bisa diklik,
+  panel **Detail Teknologi** per bab (frontend, backend, keamanan, perangkat, kualitas), tanpa
+  server/internet (font, screenshot, audio tertanam sebagai data URI).
+- **Sumber & pipeline** di `media/explainer/` (stage deterministik `VS.seek(t)`, 11 scene,
+  karakter, font lokal, `audio/mix.m4a`) dan `scripts/explainer/` (`tts.py`, `build-timeline.cjs`,
+  `make-audio.cjs`, `preview.cjs`, `probe.cjs`, `check-beats.cjs`, `check-interactive.cjs`,
+  `check-bundle.cjs`, `check-sync.cjs`, `render.cjs`, `bundle-standalone.cjs`).
+- **Dokumentasi**: `docs/EXPLAINER_VIDEO.md` (spesifikasi, peta bab, kontrol, perintah, verifikasi).
+
+### Diverifikasi
+- QA geometri `preview.cjs all`: 35 titik waktu, 0 isu; `check-beats.cjs`: 253 animasi, 0 beat hilang.
+- `check-interactive.cjs` & `check-bundle.cjs` (file:// tanpa jaringan): 0 error, audio & 11 bab sinkron.
+- `render.cjs --workers 5`: 6.157 frame dalam 4 menit 9 detik; `ffprobe` 1920×1080 30 fps
+  `yuv420p` BT.709 + AAC 48 kHz stereo, 205,23 detik; `blackdetect`/`silencedetect` bersih;
+  `volumedetect` mean −18,1 dB / max −2,7 dB; SSIM frame video vs stage 0,921–0,926 di semua batas segmen.
+- `npx tsc --noEmit` 0 error, `npx eslint .` 0 error/0 warning, `npm test` 30 suite / 210 test lulus.
+
 ## [1.2.0] — Tahap 5: Final Product, Optimasi, dan Refleksi
 
 ### Dioptimalkan
